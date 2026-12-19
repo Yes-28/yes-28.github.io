@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divya Jyoti Mandal — GTM &amp; Marketing for Enterprise Security</title>
+<meta name="description" content="GTM strategy, positioning and category-building work at the intersection of enterprise AI, cybersecurity and trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a100e; --bg-2:#0e1613; --panel:#101a17;
+  --ink:#e9ece7; --ink-soft:#9fada6;
+  --signal:#3ee8ab; --signal-dim:#1f5c48; --signal-glow:rgba(62,232,171,.16);
+  --amber:#e0a25a;
+  --line:rgba(233,236,231,.12); --line-soft:rgba(233,236,231,.07);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--signal);color:#06120d}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0}
+.serif-i{font-style:italic;color:var(--signal)}
+.wrap{max-width:var(--max);margin:auto;padding:0 clamp(20px,4vw,56px)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- masthead ---- */
+.masthead{padding:20px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,16,14,.82);backdrop-filter:blur(10px);z-index:30}
+.mark{font:600 14px/1 "IBM Plex Sans";letter-spacing:.01em;display:flex;align-items:center;gap:9px}
+.mark .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px 2px var(--signal-glow)}
+.mnav{display:flex;gap:28px;font-size:13px;color:var(--ink-soft)}
+.mnav a{text-decoration:none;position:relative;padding-bottom:2px}
+.mnav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--signal);transition:right .25s ease}
+.mnav a:hover{color:var(--ink)}
+.mnav a:hover:after{right:0}
+.ref{font-size:11px;color:var(--ink-soft)}
+
+/* ---- hero ---- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#netCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.85}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg) 96%);pointer-events:none}
+.hero-inner{position:relative;padding:80px 0 64px}
+.hero-grid{display:grid;grid-template-columns:210px 1fr;gap:0 clamp(24px,5vw,60px)}
+.register{border-right:1px solid var(--line);padding-right:clamp(24px,5vw,60px)}
+.register-label{font-size:11px;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:16px;text-transform:uppercase}
+.reg-item{display:block;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-soft);text-decoration:none;transition:padding-left .2s ease}
+.reg-item:hover{padding-left:5px;color:var(--ink)}
+.reg-item b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:3px;font-family:"IBM Plex Mono",monospace}
+.reg-item:hover b{color:var(--signal)}
+
+.hero-main{max-width:760px}
+.role-tag{display:inline-flex;align-items:center;gap:7px;font:12px "IBM Plex Mono",monospace;color:var(--signal);border:1px solid var(--signal-dim);border-radius:2px;padding:5px 10px 5px 8px;margin-bottom:26px;background:rgba(62,232,171,.05)}
+.role-tag i{width:5px;height:5px;background:var(--signal);border-radius:50%;box-shadow:0 0 8px 1px var(--signal-glow)}
+.hero h1{font-size:clamp(38px,4.8vw,60px);line-height:1.08;letter-spacing:-.01em}
+.hero-dek{max-width:56ch;color:var(--ink-soft);font-size:17px;margin:24px 0 0}
+.hero-facts{display:grid;grid-template-columns:repeat(3,auto);gap:0 44px;margin-top:38px}
+.hero-facts div{border-top:1px solid var(--line);padding-top:10px}
+.hero-facts b{display:block;font-size:27px;font-family:"Newsreader",serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hero-facts span{font-size:11.5px;color:var(--ink-soft)}
+.hero-actions{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 19px;border:1px solid var(--line);border-radius:2px;font-size:13px;text-decoration:none;color:var(--ink);transition:.2s}
+.btn.primary{background:var(--signal);color:#06120d;border-color:var(--signal)}
+.btn.primary:hover{box-shadow:0 0 22px var(--signal-glow)}
+.btn:not(.primary):hover{border-color:var(--signal);color:var(--signal)}
+
+/* ---- brief ---- */
+.brief{padding:88px 0;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 900px 500px at 15% 0%, rgba(62,232,171,.09), transparent 60%),
+             linear-gradient(180deg,#0d1a16,#0a1512 60%,var(--bg))}
+.brief-glow{position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(62,232,171,.10),transparent 70%);
+  right:-140px;top:-160px;filter:blur(10px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-40px,50px)}}
+.brief-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:start;position:relative}
+.tag{font:12px "IBM Plex Mono",monospace;color:var(--signal);margin-bottom:16px;letter-spacing:.03em}
+.brief h2{font-size:clamp(26px,3.2vw,38px);line-height:1.24;max-width:19ch}
+.brief-copy p{color:var(--ink-soft);font-size:15px;max-width:56ch}
+.brief-copy p+p{margin-top:16px}
+.pull{border-left:2px solid var(--signal);padding-left:18px;margin-top:26px;font-family:"Newsreader",serif;font-style:italic;font-size:19px;line-height:1.42;max-width:44ch}
+
+/* ---- work ---- */
+.work{padding:88px 0 96px;background:#0c1613;position:relative}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.work-head h2{font-size:clamp(27px,3.3vw,38px)}
+.work-head p{color:var(--ink-soft);max-width:32ch;font-size:14px;margin:0}
+.exhibit-list{position:relative}
+.trace{position:absolute;left:29px;top:0;bottom:0;width:2px;background:var(--line-soft);z-index:0;overflow:hidden}
+.trace-fill{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--signal);box-shadow:0 0 6px var(--signal-glow);transform:scaleY(0);transform-origin:top;will-change:transform}
+.exhibit{display:grid;grid-template-columns:60px 1fr auto;gap:22px;align-items:start;padding:28px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;position:relative;z-index:1}
+.exhibit:last-child{border-bottom:1px solid var(--line)}
+.exhibit:before{content:"";position:absolute;left:-16px;top:0;bottom:0;width:2px;background:var(--signal);transform:scaleY(0);transform-origin:top;transition:transform .25s ease;box-shadow:0 0 12px var(--signal-glow)}
+.exhibit:hover:before{transform:scaleY(1)}
+.ex-no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft);padding-top:6px}
+.ex-body h3{font-size:clamp(20px,2.3vw,26px);line-height:1.15;transition:color .2s}
+.ex-body p{margin:9px 0 0;color:var(--ink-soft);font-size:14.5px;max-width:60ch}
+.ex-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.ex-tags span{font-size:11px;color:var(--ink-soft);border:1px solid var(--line);border-radius:2px;padding:3px 8px}
+.ex-open{font-size:13px;color:var(--ink-soft);white-space:nowrap;padding-top:6px}
+.exhibit:hover .ex-open{color:var(--signal)}
+.exhibit:hover .ex-body h3{color:var(--signal)}
+
+/* ---- depth teaser ---- */
+.depth-teaser{padding:56px 0;background:#0c1613;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dt-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:6vw;align-items:center}
+.dt-copy .tag{font:12px "IBM Plex Mono",monospace;color:var(--amber);letter-spacing:.03em;margin-bottom:14px}
+.dt-copy h2{font-size:clamp(23px,2.8vw,32px);line-height:1.2;max-width:22ch}
+.dt-copy p{color:var(--ink-soft);font-size:14px;max-width:56ch;margin-top:12px}
+.dt-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--signal);font:12px "IBM Plex Mono",monospace;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid var(--signal-dim)}
+.dt-link:hover{color:var(--signal-bright);border-color:var(--signal-bright)}
+.dt-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.dt-stat{background:var(--panel);padding:18px}
+.dt-stat b{display:block;font-size:26px;font-family:"Newsreader",serif;color:var(--signal-bright)}
+.dt-stat span{display:block;margin-top:6px;font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+@media(max-width:800px){.dt-grid{grid-template-columns:1fr}}
+
+/* ---- strip ---- */
+.strip{background:linear-gradient(180deg,#15130e,#120f0b);padding:64px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip .n{color:var(--amber)!important}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip-item{padding:0 22px;border-left:1px solid var(--line)}
+.strip-item:first-child{border-left:0;padding-left:0}
+.strip-item .n{font:11px "IBM Plex Mono",monospace;color:var(--signal);display:block;margin-bottom:10px}
+.strip-item b{display:block;font-family:"Newsreader",serif;font-size:19px;margin-bottom:8px}
+.strip-item p{margin:0;color:var(--ink-soft);font-size:13.5px}
+
+/* ---- closing ---- */
+.closing{padding:96px 0 64px;position:relative;
+  background:radial-gradient(ellipse 700px 400px at 85% 100%, rgba(62,232,171,.08), transparent 65%), var(--bg)}
+.closing-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:6vw;align-items:end}
+.closing h2{font-size:clamp(29px,3.9vw,45px);line-height:1.16;max-width:16ch}
+.closing-meta{font-size:13px;color:var(--ink-soft);line-height:2.1}
+.closing-meta a{text-decoration:underline;text-decoration-color:var(--line)}
+.closing-meta a:hover{color:var(--signal)}
+footer{padding:20px clamp(20px,4vw,56px);border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .register{border-right:0;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:22px;margin-bottom:26px;display:flex;gap:16px;overflow-x:auto}
+  .reg-item{border-bottom:0;flex:0 0 auto;min-width:150px}
+  .brief-grid,.closing-grid{grid-template-columns:1fr}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .strip-item{border-left:0;border-top:1px solid var(--line);padding:20px 16px 0 0}
+  .exhibit{grid-template-columns:34px 1fr}
+  .ex-open{grid-column:2;padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mark"><span class="dot"></span>DIVYA JYOTI MANDAL</div>
+  <nav class="mnav">
+    <a href="index.html">← Main portfolio</a>
+    <a href="#work">Case studies</a>
+    <a href="#capability">Capability</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="ref mono">Ref. DJM/GTM–SEC/2026</div>
+</header>
+
+<section class="hero">
+  <canvas id="netCanvas"></canvas>
+  <div class="hero-fade"></div>
+  <div class="wrap hero-inner"><div class="hero-grid">
+    <aside class="register">
+      <div class="register-label">Case register</div>
+      <a class="reg-item" href="#work"><b>01</b>The AI Governance Opportunity</a>
+      <a class="reg-item" href="#work"><b>02</b>RAG for Third-Party Risk</a>
+      <a class="reg-item" href="#work"><b>03</b>Taking Governance to Market</a>
+      <a class="reg-item" href="#work"><b>04</b>Securing &amp; Governing AI</a>
+    </aside>
+    <div class="hero-main reveal">
+      <span class="role-tag"><i></i>GTM &amp; Marketing — Enterprise Security</span>
+      <h1>Turning security and AI-governance capability into a market a buyer trusts.</h1>
+      <p class="hero-dek">I build go-to-market, positioning and category narratives for enterprise security and AI-trust products — starting from the architecture and control logic, not from the slide deck.</p>
+      <div class="hero-facts">
+        <div><b class="counter" data-to="4">0</b><span>Case studies</span></div>
+        <div><b class="counter" data-to="2">0</b><span>GTM + Pricing functions led</span></div>
+        <div><b class="counter" data-to="7">0</b><span>Years across security &amp; GTM</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#work">Read the case studies</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="brief"><div class="brief-glow"></div><div class="wrap brief-grid">
+  <div class="reveal"><div class="tag">OPERATING THESIS</div>
+    <h2>Security buyers don't trust marketing. They trust <span class="serif-i">evidence.</span></h2>
+  </div>
+  <div class="brief-copy reveal">
+    <p>Most GTM work for security and AI-trust products treats the technical substance as something to simplify away. I treat it as the raw material: the case studies here start with the market thesis or the control architecture, and only then work outward to positioning, ICP and messaging — so the story a buyer hears matches the system they're actually being asked to trust.</p>
+    <p>That's the same discipline I bring to running Applexus's UK marketing and a global Pricing Centre of Excellence,.</p>
+    <div class="pull">The work is strongest when strategy can move down into the architecture — and the architecture can move back up into the market narrative.</div>
+  </div>
+</div></section>
+
+<section class="depth-teaser" id="depth"><div class="wrap dt-grid">
+  <div class="dt-copy reveal">
+    <div class="tag">MARKET &amp; TECHNICAL DEPTH</div>
+    <h2>The GTM case only holds up if the underlying market and technical picture is right.</h2>
+    <p>A full working brief on where AI governance frameworks stand, how analysts size the market, who the named platform vendors are, and — since this is where I actually want to work — which Series A/B AI governance startups are raising right now and from whom.</p>
+    <a class="dt-link" href="security-market-brief.html">Read the full market &amp; technical brief ↗</a>
+  </div>
+  <div class="dt-stats reveal">
+    <div class="dt-stat"><b>6</b><span>Framework &amp; regulatory milestones tracked, 2023–2027</span></div>
+    <div class="dt-stat"><b>3</b><span>Independent market-size estimates compared</span></div>
+    <div class="dt-stat"><b>9</b><span>Security-stack layers mapped, with real named products</span></div>
+    <div class="dt-stat"><b>10+</b><span>Series A/B governance startups mapped by stage &amp; investor</span></div>
+  </div>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <div class="work-head reveal">
+    <h2>Selected case studies</h2>
+    <p>Four connected studies, in sequence — from market thesis to enterprise control architecture.</p>
+  </div>
+
+  <div class="exhibit-list" id="exhibitList">
+  <div class="trace" id="trace"><div class="trace-fill" id="traceFill"></div></div>
+  <a class="exhibit reveal" href="security-case-study-1.html">
+    <span class="ex-no">EX.01</span>
+    <div class="ex-body">
+      <h3>The AI Governance Opportunity</h3>
+      <p>Independent market research building a category thesis for enterprise AI governance — sizing the opportunity and naming the strategic opening before a product exists.</p>
+      <div class="ex-tags"><span>Market thesis</span><span>Category design</span><span>AI governance</span></div>
+    </div>
+    <span class="ex-open">Read case →</span>
+  </a>
+
+  <a class="exhibit reveal" href="security-case-study-2.html">
+    <span class="ex-no">EX.02</span>
+    <div class="ex-body">
+      <h3>RAG for Third-Party Risk Analysis</h3>
+      <p>An applied AI product experiment — using retrieval-augmented generation to turn scattered vendor evidence into structured, defensible risk intelligence.</p>
+      <div class="ex-tags"><span>RAG</span><span>Risk intelligence</span><span>Product architecture</span></div>
+    </div>
+    <span class="ex-open">Read case →</span>
+  </a>
+
+  <a class="exhibit reveal" href="security-case-study-3.html">
+    <span class="ex-no">EX.03</span>
+    <div class="ex-body">
+      <h3>Taking AI Governance to Market</h3>
+      <p>Positioning, ICP definition and competitive strategy for bringing an AI-governance capability to enterprise buyers.</p>
+      <div class="ex-tags"><span>Positioning</span><span>ICP</span><span>Go-to-market</span></div>
+    </div>
+    <span class="ex-open">Read case →</span>
+  </a>
+
+  <a class="exhibit reveal" href="security-case-study-4.html">
+    <span class="ex-no">EX.04</span>
+    <div class="ex-body">
+      <h3>How an Enterprise Secures and Governs AI</h3>
+      <p>A control-architecture study of how enterprises actually secure, identity-gate and govern AI systems in production.</p>
+      <div class="ex-tags"><span>Enterprise AI</span><span>Security</span><span>Control architecture</span></div>
+    </div>
+    <span class="ex-open">Read case →</span>
+  </a>
+  </div>
+</div></section>
+
+<section class="strip" id="capability"><div class="wrap strip-grid">
+  <div class="strip-item reveal"><span class="n">A</span><b>GTM strategy</b><p>Positioning, ICP and messaging built from the product's actual technical claims — not generic security-marketing language.</p></div>
+  <div class="strip-item reveal"><span class="n">B</span><b>Pricing &amp; packaging</b><p>Runs a global Pricing Centre of Excellence — commercial structure as a GTM lever, not an afterthought.</p></div>
+  <div class="strip-item reveal"><span class="n">C</span><b>Category design</b><p>Market-thesis research that names a category before the competitive field has settled on language for it.</p></div>
+  <div class="strip-item reveal"><span class="n">D</span><b>0-to-1 build</b><p>Built a UK demand engine and an AI-agent marketing model from scratch — comfortable owning strategy, systems and go-to-market at once.</p></div>
+</div></section>
+
+<section class="closing" id="contact"><div class="wrap closing-grid">
+  <h2 class="reveal">Open to GTM and marketing leadership roles in enterprise security and AI trust.</h2>
+  <div class="closing-meta reveal">
+    Divya Jyoti Mandal<br>
+    MBA, IIM Kozhikode (#65 worldwide, FT Global MBA 2026)<br>
+    Hyderabad, India<br>
+    <a href="mailto:divmandal557@gmail.com">divmandal557@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/divya-jyoti-mandal/">LinkedIn ↗</a>
+  </div>
+</div></section>
+
+<footer>
+  <span>Divya Jyoti Mandal — Portfolio</span>
+  <span class="mono">Updated 2026</span>
+</footer>
+
+<script>
+/* ---- flowing signal-network canvas ---- */
+const canvas = document.getElementById('netCanvas');
+const ctx = canvas.getContext('2d');
+let W,H,DPR;
+let nodes = [];
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+  const hero = canvas.closest('.hero');
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = hero.clientWidth; H = hero.clientHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const count = Math.max(26, Math.min(60, Math.floor(W/28)));
+  nodes = Array.from({length:count}, ()=>({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: (Math.random()-0.5)*0.28, vy: (Math.random()-0.5)*0.22,
+    r: Math.random()*1.6+0.8
+  }));
+}
+window.addEventListener('resize', resize);
+document.addEventListener('fullscreenchange', resize);
+resize();
+
+const mouse = {x:-9999, y:-9999};
+canvas.parentElement.addEventListener('mousemove', e=>{
+  const rect = canvas.getBoundingClientRect();
+  mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+});
+canvas.parentElement.addEventListener('mouseleave', ()=>{ mouse.x=-9999; mouse.y=-9999; });
+
+function step(){
+  ctx.clearRect(0,0,W,H);
+  for(const n of nodes){
+    n.x += n.vx; n.y += n.vy;
+    if(n.x<0||n.x>W) n.vx*=-1;
+    if(n.y<0||n.y>H) n.vy*=-1;
+    const dx = mouse.x-n.x, dy = mouse.y-n.y;
+    const d2 = dx*dx+dy*dy;
+    if(d2 < 14000){
+      const f = (14000-d2)/14000*0.02;
+      n.vx -= dx*f*0.02; n.vy -= dy*f*0.02;
+    }
+  }
+  const maxDist = 140;
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i], b=nodes[j];
+      const dx=a.x-b.x, dy=a.y-b.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if(dist < maxDist){
+        const alpha = (1 - dist/maxDist) * 0.5;
+        ctx.strokeStyle = `rgba(62,232,171,${alpha*0.5})`;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+  }
+  for(const n of nodes){
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(62,232,171,0.75)';
+    ctx.fill();
+  }
+  if(!reduced) requestAnimationFrame(step);
+}
+step();
+
+/* ---- scroll reveal ---- */
+const els = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'), i%4*70);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+els.forEach(el=>io.observe(el));
+document.querySelector('.hero-main').classList.add('in');
+
+/* ---- exhibit trace line fills as you scroll through the list (rAF-throttled, GPU transform) ---- */
+const traceList = document.getElementById('exhibitList');
+const traceFill = document.getElementById('traceFill');
+let traceTicking = false;
+function updateTrace(){
+  const rect = traceList.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const total = rect.height;
+  const seen = Math.min(total, Math.max(0, vh*0.75 - rect.top));
+  const pct = total ? Math.max(0, Math.min(1, seen/total)) : 0;
+  traceFill.style.transform = `scaleY(${pct})`;
+  traceTicking = false;
+}
+function onScroll(){
+  if(!traceTicking){ traceTicking = true; requestAnimationFrame(updateTrace); }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+updateTrace();
+
+/* ---- counters ---- */
+document.querySelectorAll('.counter').forEach(c=>{
+  const to = parseInt(c.dataset.to,10);
+  let n=0; const step2=()=>{ n++; c.textContent=n; if(n<to) requestAnimationFrame(step2); };
+  requestAnimationFrame(step2);
+});
+</script>
+</body>
+</html>

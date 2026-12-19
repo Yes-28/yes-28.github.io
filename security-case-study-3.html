@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking AI Governance to Market — Divya Jyoti Mandal</title>
+<meta name="description" content="Independent strategy case study on AI governance positioning, category design, ICP, competitive strategy and GTM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef0e6; --paper-2:#e5e8db; --card:#f7f8f1;
+  --ink:#141915; --ink-soft:#4c574f; --ink-faint:#7c8579;
+  --line:#d6d2c1;
+  --signal:#128f68; --signal-bright:#3ee8ab; --signal-glow:rgba(62,232,171,.18);
+  --amber:#a1672a; --amber-bright:#e0a25a;
+  --dark:#0a100e; --dark-2:#0e1613; --dark-line:rgba(233,236,231,.14);
+  --max:1180px; --article-max:900px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 "IBM Plex Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--signal);color:#fff}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;margin:0}
+.wrap{max-width:var(--max);margin:auto;padding:0 clamp(20px,4vw,56px)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- masthead ---- */
+.masthead{padding:18px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(238,240,230,.9);backdrop-filter:blur(8px);z-index:30}
+.mark{font:600 14px/1 "IBM Plex Sans";display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.mark .dot{width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.mnav{display:flex;gap:26px;font-size:13px;color:var(--ink-soft)}
+.mnav a{text-decoration:none}
+.mnav a:hover{color:var(--signal)}
+.ref{font-size:11px;color:var(--ink-faint)}
+
+/* ---- hero ---- */
+.hero{position:relative;overflow:hidden;background:var(--dark)}
+#netCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.8}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--dark) 97%);pointer-events:none}
+.hero-inner{position:relative;padding:64px 0 56px;color:#eef0e9}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;font:11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#93a89c;margin-bottom:34px}
+.eyebrow span:first-child{color:var(--signal-bright)}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.06;letter-spacing:-.01em;max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--signal-bright)}
+.hero-dek{font-size:17px;line-height:1.5;color:#c3ccc5;max-width:56ch;margin:20px 0 0}
+.hero-story{font-size:14px;line-height:1.6;color:#93a29a;max-width:56ch;margin-top:14px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.meta{border:1px solid rgba(238,240,233,.22);border-radius:2px;padding:6px 10px;font:11px "IBM Plex Mono",monospace;color:#c9d1ca}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(238,240,233,.25);border-radius:2px;font:11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#eef0e9;text-decoration:none}
+.hbtn.primary{background:var(--signal-bright);color:#06120d;border-color:var(--signal-bright)}
+.hbtn:hover{border-color:var(--signal-bright);color:var(--signal-bright)}
+.hbtn.primary:hover{color:#06120d}
+
+/* ---- content shell ---- */
+.page{padding:64px 0 0}
+.body-grid{display:grid;grid-template-columns:230px 1fr;gap:0 clamp(24px,5vw,64px);align-items:start}
+.toc{position:sticky;top:78px;border-right:1px solid var(--line);padding-right:clamp(24px,5vw,64px);padding-bottom:64px}
+.toc-title{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.toc a{display:block;padding:7px 0;font-size:12px;line-height:1.35;color:var(--ink-soft);text-decoration:none;border-left:2px solid transparent;padding-left:10px;margin-left:-11px}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--signal);border-color:var(--signal)}
+.toc .dl{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.toc .dl a{border:1px solid var(--line);color:var(--ink);font:10px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;margin-left:0}
+
+.article{padding:8px 0 100px;max-width:var(--article-max)}
+.section{padding:0 0 68px;margin:0 0 68px;border-bottom:1px solid var(--line)}
+.section:last-child{border-bottom:0}
+.num{font:11px "IBM Plex Mono",monospace;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase}
+.section h2{font-size:clamp(27px,3.2vw,42px);line-height:1.12;letter-spacing:-.01em;margin:14px 0 18px}
+.section h2 em{color:var(--signal);font-style:italic}
+.lead{font-family:"Newsreader",serif;font-size:22px;line-height:1.35;color:var(--ink);max-width:800px}
+.article p{font-size:16px;color:var(--ink-soft);max-width:760px}
+.article strong{color:var(--ink)}
+
+.thesis{border-left:3px solid var(--signal);background:var(--card);padding:22px 26px;margin:26px 0;border-radius:0 2px 2px 0}
+.thesis .label{font:10px "IBM Plex Mono",monospace;color:var(--signal);letter-spacing:.06em;text-transform:uppercase}
+.thesis h3{font-size:23px;font-weight:500;line-height:1.25;margin:9px 0 0;max-width:750px}
+
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 36px;border-radius:2px;overflow:hidden}
+.fact{background:var(--card);padding:20px}
+.fact b{display:block;font:10px "IBM Plex Mono",monospace;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase}
+.fact strong{display:block;font-size:19px;margin-top:8px;font-family:"Newsreader",serif}
+.fact span{display:block;color:var(--ink-soft);font-size:12.5px;margin-top:8px;line-height:1.4}
+
+/* dark strategy-flow (arrows chain) */
+.strategy-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:26px}
+.strategy-flow.n7{grid-template-columns:repeat(7,1fr)}
+.sf-box{background:var(--dark);color:#edf0ea;border:1px solid var(--dark-line);padding:15px 12px;border-radius:2px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.sf-box b{font:10px "IBM Plex Mono",monospace;color:var(--signal-bright);letter-spacing:.06em;text-transform:uppercase}
+.sf-box span{font-size:12.5px;color:#b9c0ba}
+.sf-arrow{display:flex;align-items:center;justify-content:center;font:18px "IBM Plex Mono",monospace;color:var(--ink-faint)}
+
+/* position card (dark, big statement) */
+.position-card{background:var(--dark);color:#edf0ea;border:1px solid var(--dark-line);padding:26px;margin-top:28px;border-radius:2px}
+.position-card .big{font-size:clamp(28px,4.2vw,48px);letter-spacing:-.01em;line-height:1.1;margin:0}
+.position-card .big em{font-style:italic;color:var(--signal-bright)}
+.position-card .sub{color:#93a29a;margin-top:12px;font-size:13.5px}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:22px}
+.eq.n3{grid-template-columns:1fr 1fr 1fr}
+.eqbox{border:1px solid var(--dark-line);padding:16px;background:var(--dark-2);border-radius:2px}
+.eqbox b{font:10px "IBM Plex Mono",monospace;color:var(--signal-bright);letter-spacing:.06em;text-transform:uppercase}
+.eqbox strong{display:block;font-size:17px;margin-top:6px;font-family:"Newsreader",serif;font-weight:500;color:#edf0ea}
+.eq-arrow{color:var(--ink-faint);font:18px "IBM Plex Mono",monospace;text-align:center}
+
+/* persona grid */
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.persona{border-top:2px solid var(--ink);padding:15px 0}
+.persona h3{font-size:19px;margin:6px 0}
+.persona .fear{font:10px "IBM Plex Mono",monospace;color:var(--ink-faint);text-transform:uppercase}
+.persona p{font-size:13.5px;margin:5px 0 0;color:var(--ink-soft)}
+
+/* story grid (light) */
+.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.story-card{border:1px solid var(--line);background:var(--card);padding:20px;border-radius:2px}
+.story-card .k{font:10px "IBM Plex Mono",monospace;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+.story-card h3{font-size:20px;line-height:1.2;margin:8px 0}
+.story-card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+
+/* competitive grid */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.comp{border:1px solid var(--line);background:var(--card);padding:18px;border-radius:2px}
+.comp strong{display:block;font-size:16.5px}
+.comp span{display:block;margin-top:7px;color:var(--ink-soft);font-size:13.5px}
+
+/* market map (dark svg inset) */
+.market-map{margin-top:26px;background:var(--dark);border:1px solid var(--dark-line);padding:20px;border-radius:2px}
+.market-map svg{display:block;width:100%;height:auto}
+.market-note{font:10px "IBM Plex Mono",monospace;color:#93a29a;margin-top:12px}
+
+/* loop grid */
+.loop{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:26px}
+.loop .lbox{background:var(--card);border:1px solid var(--line);padding:17px 15px;border-radius:2px;min-height:110px}
+.loop .lbox b{font:10px "IBM Plex Mono",monospace;color:var(--signal);letter-spacing:.06em}
+.loop .lbox h3{margin:7px 0 4px;font-size:18px}
+.loop .lbox p{font-size:13px;margin:0;color:var(--ink-soft)}
+
+/* wedge grid */
+.wedge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}
+.wedge{border:1px solid var(--line);background:var(--card);padding:16px 13px;border-radius:2px}
+.wedge .n{font:10px "IBM Plex Mono",monospace;color:var(--ink-faint)}
+.wedge h3{margin:6px 0;font-size:16px;line-height:1.15}
+.wedge p{margin:0;font-size:12.5px;color:var(--ink-soft)}
+
+/* land & expand chain */
+.land{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:26px}
+.land .step{border:1px solid var(--line);background:var(--card);padding:14px 16px;flex:1;min-width:130px;border-radius:2px}
+.land .step b{display:block;font:10px "IBM Plex Mono",monospace;color:var(--ink-faint)}
+.land .step strong{display:block;margin-top:6px;font-size:15.5px;font-family:"Newsreader",serif}
+.land .arr{display:grid;place-items:center;font:18px "IBM Plex Mono",monospace;color:var(--ink-faint)}
+
+/* gtm grid */
+.gtm{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.gtm-card{border:1px solid var(--line);background:var(--card);padding:19px;border-radius:2px}
+.gtm-card b{font:10px "IBM Plex Mono",monospace;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+.gtm-card h3{font-size:19px;margin:8px 0}
+.gtm-card p{font-size:13.5px;margin:0;color:var(--ink-soft)}
+
+/* 90-day plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px;border-radius:2px;overflow:hidden}
+.month{background:var(--card);padding:20px}
+.month .tag{font:10px "IBM Plex Mono",monospace;color:var(--ink-faint)}
+.month h3{margin:7px 0;font-size:19px}
+.month ul{padding-left:17px;margin:8px 0;color:var(--ink-soft);font-size:13.5px}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:26px}
+.metric{border:1px solid var(--line);background:var(--card);padding:13px;border-radius:2px}
+.metric b{font:9px "IBM Plex Mono",monospace;color:var(--ink-faint);text-transform:uppercase}
+.metric strong{display:block;margin-top:7px;font-size:14px;font-family:"Newsreader",serif;font-weight:500}
+
+/* final risk grid (category risks) */
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.risk{border:1px solid var(--line);background:var(--card);padding:19px;border-radius:2px}
+.risk h3{margin:0 0 7px;font-size:19px}
+.risk p{font-size:13.5px;margin:0;color:var(--ink-soft)}
+
+/* bottom cta */
+.bottom-cta{background:var(--dark);color:#edf0ea;padding:60px clamp(20px,4vw,56px);margin-top:20px}
+.bottom-cta .inner{max-width:var(--max);margin:auto}
+.bottom-cta .num{color:#8fa89a}
+.bottom-cta h2{font-size:clamp(32px,4.6vw,58px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 0;max-width:22ch}
+.bottom-cta em{color:var(--signal-bright);font-style:italic}
+.bottom-cta p{max-width:640px;color:#a9b3ab;font-size:15px;margin-top:16px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid rgba(238,240,233,.25);border-radius:2px;font:12px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:#eef0e9;text-decoration:none}
+.btn.primary{background:var(--signal-bright);color:#06120d;border-color:var(--signal-bright)}
+.btn:hover{border-color:var(--signal-bright);color:var(--signal-bright)}
+.btn.primary:hover{color:#06120d}
+
+footer{padding:20px clamp(20px,4vw,56px);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--ink-faint)}
+
+@media(max-width:980px){
+  .body-grid{grid-template-columns:1fr}
+  .toc{position:static;border-right:0;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:24px;margin-bottom:32px}
+  .fact-grid{grid-template-columns:1fr 1fr}
+  .persona-grid,.comp-grid,.gtm,.final-grid,.story-grid,.loop{grid-template-columns:1fr 1fr}
+  .strategy-flow,.strategy-flow.n7{grid-template-columns:1fr 1fr}
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .wedge-grid{grid-template-columns:1fr 1fr}
+  .eq,.eq.n3{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero h1{font-size:36px}
+  .persona-grid,.comp-grid,.gtm,.final-grid,.story-grid,.loop,.metrics,.wedge-grid,.strategy-flow{grid-template-columns:1fr}
+  .land{flex-direction:column}
+  .land .arr{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <a class="mark" href="security-index.html"><span class="dot"></span>DIVYA JYOTI MANDAL</a>
+  <nav class="mnav">
+    <a href="index.html">← Main portfolio</a>
+    <a href="security-index.html#work">Case studies</a>
+    <a href="security-index.html#capability">Capability</a>
+    <a href="security-index.html#contact">Contact</a>
+  </nav>
+  <div class="ref mono">Case 03 of 04</div>
+</header>
+
+<section class="hero">
+  <canvas id="netCanvas"></canvas>
+  <div class="hero-fade"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span>03 / GTM &amp; PRODUCT STRATEGY</span><span>Independent strategy case study · 2026</span></div>
+    <h1>Taking AI Governance to <em>Market</em></h1>
+    <p class="hero-dek">An independent strategic analysis of how an emerging AI governance company can position, differentiate and scale.</p>
+    <p class="hero-story">The question is not whether AI governance matters. It is how a company turns a broad, fragmented market problem into an ownable category, a focused buyer, and a repeatable route to production.</p>
+    <div class="meta-row"><span class="meta">GTM Strategy</span><span class="meta">ICP</span><span class="meta">Positioning</span><span class="meta">Category Strategy</span><span class="meta">Buyer Strategy</span></div>
+    <div class="hero-actions">
+      <a class="hbtn primary" href="#question">Read the strategy ↓</a>
+      <a class="hbtn" href="security-index.html#work">Back to Selected Work ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap page"><div class="body-grid">
+  <aside class="toc">
+    <div class="toc-title">On this page</div>
+    <a href="#starting">01 · Starting point</a>
+    <a href="#question">02 · Strategic question</a>
+    <a href="#category">03 · Category design</a>
+    <a href="#customer">04 · Customer problem</a>
+    <a href="#buyer">05 · Buyer + ICP</a>
+    <a href="#positioning">06 · Positioning</a>
+    <a href="#competitive">07 · Competitive battle</a>
+    <a href="#product">08 · Product story</a>
+    <a href="#wedge">09 · Wedge + land &amp; expand</a>
+    <a href="#gtm">10 · GTM motion</a>
+    <a href="#proof">11 · Proof + partnerships</a>
+    <a href="#risks">12 · Category risks</a>
+    <a href="#thesis">13 · Strategic thesis</a>
+    <a href="#plan">14 · 90-day plan</a>
+    <a href="#measures">15 · Measures</a>
+    <a href="#final">16 · Final recommendation</a>
+    <div class="dl"></div>
+  </aside>
+
+  <main class="article">
+
+    <section class="section" id="starting">
+      <span class="num">01 / Starting point</span>
+      <h2>A technically strong product does not automatically become a <em>category-defining company.</em></h2>
+      <p>The AI governance market is developing quickly, but the category is still being defined. Different vendors approach the problem from GRC, cybersecurity, AI security, model risk, responsible AI, compliance and AI lifecycle management.</p>
+      <p>That creates the commercial problem: an emerging company may have a technically capable product, but still struggle to answer <strong>what exactly are we selling?</strong> and <strong>why should a customer buy this from us instead of extending an existing platform?</strong></p>
+      <div class="thesis"><div class="label">Case-study premise</div><h3>The job is to turn a broad governance market into an ownable category, a focused buyer and a repeatable route to production.</h3></div>
+    </section>
+
+    <section class="section" id="question">
+      <span class="num">02 / Strategic question</span>
+      <h2>How should an emerging AI governance company <em>go to market?</em></h2>
+      <p class="lead">If you were taking an AI governance product to enterprise customers today, what category would you create, who would you sell to, what problem would you own, and how would you differentiate?</p>
+      <div class="strategy-flow">
+        <div class="sf-box"><b>Market</b><span>Understand the category and where budget sits.</span></div>
+        <div class="sf-arrow">→</div>
+        <div class="sf-box"><b>Problem</b><span>Own a painful enterprise job.</span></div>
+        <div class="sf-arrow">→</div>
+        <div class="sf-box"><b>Buyer</b><span>Find who feels the pain and owns the spend.</span></div>
+        <div class="sf-arrow">→</div>
+        <div class="sf-box"><b>Positioning</b><span>Make the value easy to understand and hard to substitute.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="category">
+      <span class="num">03 / Category design</span>
+      <h2>Don't sell "AI governance." Sell the <em>business problem</em> governance solves.</h2>
+      <p>"AI governance" can mean policy, compliance, model risk, security, inventory, regulatory readiness or accountability. A company trying to own all of them risks becoming "everything AI governance" — and therefore nothing particularly ownable.</p>
+      <div class="position-card">
+        <p class="big">The control layer for <em>enterprise AI.</em></p>
+        <div class="eq n3">
+          <div class="eqbox"><b>Discover</b><strong>Know what AI exists.</strong></div>
+          <div class="eqbox"><b>Assess</b><strong>Understand the risk.</strong></div>
+          <div class="eqbox"><b>Control + prove</b><strong>Enforce rules and preserve evidence.</strong></div>
+        </div>
+      </div>
+      <p>This reframes governance from a compliance layer sitting outside the business to infrastructure that helps enterprises control AI as it moves into production.</p>
+    </section>
+
+    <section class="section" id="customer">
+      <span class="num">04 / Customer problem</span>
+      <h2>The enterprise AI paradox: <em>move faster and stay controlled.</em></h2>
+      <p>Organizations want to deploy AI, experiment with models, launch copilots and agents, and embed AI into workflows. At the same time they need to protect data, manage risk, demonstrate compliance, maintain accountability and monitor behavior.</p>
+      <div class="thesis"><div class="label">Core job to be done</div><h3>Help enterprises scale AI without losing visibility, control or accountability.</h3></div>
+      <p>The commercial insight is that governance becomes more valuable when it <strong>reduces the friction between experimentation and production</strong> rather than simply adding another review step.</p>
+    </section>
+
+    <section class="section" id="buyer">
+      <span class="num">05 / Buyer + ICP</span>
+      <h2>The "enterprise" is not a buyer. The problem is <em>distributed.</em></h2>
+      <div class="persona-grid">
+        <article class="persona"><span class="fear">CISO</span><h3>Security + control</h3><p>Wants lower data leakage, attack-path and misuse risk.</p></article>
+        <article class="persona"><span class="fear">CIO / CTO</span><h3>Scale + visibility</h3><p>Wants AI deployed without architectural chaos.</p></article>
+        <article class="persona"><span class="fear">Risk / Compliance</span><h3>Evidence + traceability</h3><p>Wants governance that can survive scrutiny.</p></article>
+        <article class="persona"><span class="fear">Legal / Privacy</span><h3>Accountability</h3><p>Wants controls around rights, policy and documentation.</p></article>
+        <article class="persona"><span class="fear">AI / Data leader</span><h3>Fast approvals</h3><p>Wants governance to accelerate rather than block adoption.</p></article>
+        <article class="persona"><span class="fear">Business owner</span><h3>Predictable execution</h3><p>Wants value without unclear responsibility.</p></article>
+      </div>
+      <div class="story-grid">
+        <article class="story-card"><span class="k">Primary ICP</span><h3>Large, AI-active enterprises</h3><p>Multiple AI initiatives, centralized security/risk, meaningful exposure to regulated or high-consequence environments, and movement from pilots toward production.</p></article>
+        <article class="story-card"><span class="k">Trigger events</span><h3>Moments when governance becomes urgent</h3><p>Production launch, agent deployment, regulatory inquiry, unknown AI estate, security review bottlenecks, or creation of an enterprise AI policy.</p></article>
+      </div>
+      <p class="lead" style="margin-top:28px">The important GTM insight: <strong>the person who feels the pain may not be the person who owns the budget.</strong></p>
+    </section>
+
+    <section class="section" id="positioning">
+      <span class="num">06 / Positioning</span>
+      <h2>From governance software to an <em>AI control layer.</em></h2>
+      <p>The positioning I would test is simple:</p>
+      <div class="position-card">
+        <p class="big"><em>Scale AI</em> without losing control.</p>
+        <div class="eq">
+          <div class="eqbox"><b>Discover</b><strong>AI inventory</strong></div>
+          <div class="eq-arrow">+</div>
+          <div class="eqbox"><b>Assess</b><strong>Risk intelligence</strong></div>
+          <div class="eq-arrow">+</div>
+          <div class="eqbox"><b>Control</b><strong>Policy + security</strong></div>
+        </div>
+      </div>
+      <p>A draft enterprise positioning statement:</p>
+      <div class="thesis"><div class="label">Positioning statement</div><h3>For enterprises scaling AI across business functions, [Company] provides the control layer that connects AI inventory, risk assessment, policy enforcement and evidence — helping organizations move from experimentation to production with confidence.</h3></div>
+      <p>That is stronger than "comprehensive, responsible, secure and compliant AI," because it clarifies <strong>why now, what changes, and where the product sits in the stack.</strong></p>
+    </section>
+
+    <section class="section" id="competitive">
+      <span class="num">07 / Competitive battle</span>
+      <h2>The company is competing against <em>more than vendors.</em></h2>
+      <p>The real alternatives are the workflows and budgets customers can use instead.</p>
+      <div class="comp-grid">
+        <div class="comp"><strong>01 · Do nothing</strong><span>Continue with spreadsheets, policies and manual assessments.</span></div>
+        <div class="comp"><strong>02 · Extend GRC</strong><span>Use an existing governance or compliance platform.</span></div>
+        <div class="comp"><strong>03 · Extend cybersecurity</strong><span>Use existing security tooling to manage AI risk.</span></div>
+        <div class="comp"><strong>04 · Build internally</strong><span>Combine cloud, data, security and workflow capabilities.</span></div>
+        <div class="comp"><strong>05 · Buy a specialist</strong><span>Adopt a dedicated AI governance platform.</span></div>
+      </div>
+      <div class="market-map">
+        <svg viewBox="0 0 920 470" role="img" aria-label="Strategic positioning map"><rect x="0" y="0" width="920" height="470" rx="10" fill="#0e1613"/><line x1="110" y1="395" x2="830" y2="395" stroke="#28352e"/><line x1="110" y1="395" x2="110" y2="70" stroke="#28352e"/><text x="470" y="436" fill="#8a978e" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Compliance / policy → operational / runtime control</text><text x="30" y="245" fill="#8a978e" font-family="IBM Plex Mono" font-size="13" text-anchor="middle" transform="rotate(-90 30 245)">Narrow capability → enterprise-wide platform</text><circle cx="250" cy="285" r="45" fill="#182420" stroke="#4c5b52"/><text x="250" y="282" fill="#d8ddd8" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">GRC /</text><text x="250" y="298" fill="#d8ddd8" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">Compliance</text><circle cx="410" cy="170" r="42" fill="#182420" stroke="#4c5b52"/><text x="410" y="175" fill="#d8ddd8" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">Security</text><circle cx="575" cy="285" r="44" fill="#182420" stroke="#4c5b52"/><text x="575" y="282" fill="#d8ddd8" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">AI governance</text><text x="575" y="298" fill="#9fa9a2" font-size="11" text-anchor="middle" font-family="IBM Plex Sans">specialists</text><circle cx="720" cy="150" r="48" fill="#173629" stroke="#3ee8ab"/><text x="720" y="146" fill="#edf2ed" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">Control</text><text x="720" y="162" fill="#3ee8ab" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">layer</text><circle cx="710" cy="300" r="40" fill="#2a2015" stroke="#e0a25a"/><text x="710" y="296" fill="#e7ece7" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">Agent /</text><text x="710" y="312" fill="#e0a25a" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">runtime</text></svg>
+        <div class="market-note">Conceptual strategy map · not a vendor ranking.</div>
+      </div>
+      <p>The key competitive question is therefore: <strong>what budget and workflow are we trying to displace?</strong></p>
+    </section>
+
+    <section class="section" id="product">
+      <span class="num">08 / Product story</span>
+      <h2>Don't lead with features. Lead with the <em>control loop.</em></h2>
+      <div class="loop">
+        <div class="lbox"><b>01 / Discover</b><h3>What AI is used?</h3><p>Inventory systems, models, applications and agents.</p></div>
+        <div class="lbox"><b>02 / Understand</b><h3>What does it do?</h3><p>Purpose, data access, workflow and business context.</p></div>
+        <div class="lbox"><b>03 / Assess</b><h3>What risk exists?</h3><p>Risk, controls, impact and ownership.</p></div>
+        <div class="lbox"><b>04 / Control</b><h3>What applies?</h3><p>Policy, security requirements, approvals and gates.</p></div>
+        <div class="lbox"><b>05 / Monitor</b><h3>What changed?</h3><p>Usage, drift, exceptions and runtime behavior.</p></div>
+        <div class="lbox"><b>06 / Evidence</b><h3>Can we prove it?</h3><p>Traceability, attestations, decisions and audit evidence.</p></div>
+      </div>
+      <p>This creates a memorable product narrative without forcing the buyer to understand a long feature list first.</p>
+    </section>
+
+    <section class="section" id="wedge">
+      <span class="num">09 / Wedge + land &amp; expand</span>
+      <h2>Don't sell the entire platform on day one.</h2>
+      <p>A broad platform asks for a broad buying decision. The better motion is to enter through a high-pain wedge and expand.</p>
+      <div class="wedge-grid">
+        <div class="wedge"><span class="n">01</span><h3>AI inventory</h3><p>"We don't know what AI exists."</p></div>
+        <div class="wedge"><span class="n">02</span><h3>Risk assessment</h3><p>"We cannot evaluate use cases fast enough."</p></div>
+        <div class="wedge"><span class="n">03</span><h3>Regulatory readiness</h3><p>"We need demonstrable evidence."</p></div>
+        <div class="wedge"><span class="n">04</span><h3>AI vendor risk</h3><p>"We need to evaluate third-party AI."</p></div>
+        <div class="wedge"><span class="n">05</span><h3>Agent governance</h3><p>"Agents now act across systems."</p></div>
+      </div>
+      <div class="land">
+        <div class="step"><b>LAND</b><strong>Inventory / assessment</strong></div>
+        <div class="arr">→</div>
+        <div class="step"><b>EXPAND</b><strong>Risk management</strong></div>
+        <div class="arr">→</div>
+        <div class="step"><b>EXPAND</b><strong>Policy management</strong></div>
+        <div class="arr">→</div>
+        <div class="step"><b>EXPAND</b><strong>Runtime controls</strong></div>
+        <div class="arr">→</div>
+        <div class="step"><b>EXPAND</b><strong>Continuous monitoring</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="gtm">
+      <span class="num">10 / GTM motion</span>
+      <h2>Combine enterprise selling with <em>thought leadership.</em></h2>
+      <div class="gtm">
+        <article class="gtm-card"><b>01 / Category education</b><h3>Teach the problem.</h3><p>Publish research on AI control, agent governance, risk, regulation and enterprise architecture.</p></article>
+        <article class="gtm-card"><b>02 / Diagnostic content</b><h3>Help buyers diagnose themselves.</h3><p>AI Governance Maturity Assessment, AI Inventory Readiness Assessment, Agent Risk Checklist, Control Gap Assessment.</p></article>
+        <article class="gtm-card"><b>03 / Executive entry</b><h3>Start with the decision-maker.</h3><p>Use the research to enter conversations with CISO, CIO, risk and AI leadership.</p></article>
+        <article class="gtm-card"><b>04 / Proof</b><h3>Demonstrate one workflow.</h3><p>Show how a real use case moves from intake through assessment, controls and evidence rather than describing the entire platform.</p></article>
+      </div>
+      <p class="lead" style="margin-top:30px">The company should behave like an <strong>authority</strong>, not a software catalogue.</p>
+    </section>
+
+    <section class="section" id="proof">
+      <span class="num">11 / Proof + partnerships</span>
+      <h2>Make credibility visible. Use the ecosystem to <em>become infrastructure.</em></h2>
+      <div class="story-grid">
+        <article class="story-card"><span class="k">Proof density</span><h3>Framework mappings · case studies · benchmarks · research · architecture</h3><p>An emerging company cannot instantly match incumbent brand recognition. It can make the quality and density of its evidence difficult to ignore.</p></article>
+        <article class="story-card"><span class="k">Ecosystem</span><h3>Consulting · security integrators · cloud · GRC · AI implementation · assurance</h3><p>The strategic principle is not to compete with every part of the ecosystem. It is to become infrastructure that the ecosystem can use and deploy.</p></article>
+      </div>
+      <div class="thesis"><div class="label">Moat hypothesis</div><h3>The durable moat should increasingly exist outside the UI: specialized data models, deep control mapping, runtime integrations, AI asset graphs, proprietary risk intelligence and workflow adoption.</h3></div>
+    </section>
+
+    <section class="section" id="risks">
+      <span class="num">12 / Category risks</span>
+      <h2>Every category strategy has a <em>failure mode.</em></h2>
+      <div class="final-grid">
+        <article class="risk"><h3>Too broad</h3><p>AI governance becomes a catch-all across security, compliance, risk, data, model management and responsible AI. <strong>Response:</strong> own one painful workflow, then expand.</p></article>
+        <article class="risk"><h3>Platform absorption</h3><p>Large GRC, security, cloud and enterprise software providers can embed capabilities into platforms customers already own. <strong>Response:</strong> win on neutrality, depth and evidence.</p></article>
+        <article class="risk"><h3>Feature, not category</h3><p>If governance becomes an embedded capability everywhere, standalone vendors need a strong reason to exist.</p></article>
+        <article class="risk"><h3>Governance friction</h3><p>If approval tooling slows engineering, teams may work around it and create more shadow AI. The safe path must be the fast path.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="thesis">
+      <span class="num">13 / Strategic thesis</span>
+      <h2>The winning company may not own compliance. It may own <em>control.</em></h2>
+      <p>AI governance becomes increasingly valuable as AI moves from experimentation to production to automation to autonomous action. At each stage, the governance surface becomes larger.</p>
+      <div class="thesis"><div class="label">My thesis</div><h3>The market could shift from "Are we compliant?" to "Can we continuously understand and control what our AI systems are doing?"</h3></div>
+      <p>The strongest category narrative is therefore:</p>
+      <div class="position-card">
+        <p class="big"><em>The control layer</em> for enterprise AI.</p>
+        <p class="sub">Discover AI · Assess risk · Apply controls · Monitor change · Prove accountability</p>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <span class="num">14 / 90-day plan</span>
+      <h2>Sequence the GTM motion before <em>scaling it.</em></h2>
+      <div class="plan">
+        <div class="month"><span class="tag">DAYS 1–30</span><h3>Sharpen category</h3><ul><li>Define ICP.</li><li>Select one wedge.</li><li>Develop positioning.</li><li>Build category narrative.</li></ul></div>
+        <div class="month"><span class="tag">DAYS 31–60</span><h3>Create proof</h3><ul><li>Working demo.</li><li>One high-value diagnostic.</li><li>Workflow-specific use cases.</li><li>Executive messaging.</li></ul></div>
+        <div class="month"><span class="tag">DAYS 61–90</span><h3>Start market motion</h3><ul><li>Target a narrow account set.</li><li>Lead with research.</li><li>Run executive workshops.</li><li>Convert workshops into pilots.</li></ul></div>
+      </div>
+      <div class="thesis"><div class="label">First objective</div><h3>Do not optimize for scale first. Find a repeatable problem + buyer + value proposition combination.</h3></div>
+    </section>
+
+    <section class="section" id="measures">
+      <span class="num">15 / Measures</span>
+      <h2>Measure the category, not <em>vanity.</em></h2>
+      <div class="metrics">
+        <div class="metric"><b>Category</b><strong>Are buyers repeating the language?</strong></div>
+        <div class="metric"><b>Demand</b><strong>How many qualified accounts have the pain?</strong></div>
+        <div class="metric"><b>Pipeline</b><strong>Are target accounts entering conversations?</strong></div>
+        <div class="metric"><b>Conversion</b><strong>Does the wedge become a pilot?</strong></div>
+        <div class="metric"><b>Expansion</b><strong>Does one use case open another?</strong></div>
+        <div class="metric"><b>Retention</b><strong>Does the platform become part of the workflow?</strong></div>
+      </div>
+      <p>The last metric matters most: a governance product becomes strategically valuable when removing it creates operational friction.</p>
+    </section>
+
+    <section class="section" id="final">
+      <span class="num">16 / Final recommendation</span>
+      <h2>Don't become another AI governance platform. Become the <em>control layer.</em></h2>
+      <p>Organizations are adopting AI faster than they can understand and control it. That is the urgent problem the product should own.</p>
+      <div class="thesis"><div class="label">Commercial promise</div><h3>Scale AI without losing control.</h3></div>
+      <p>The category story becomes:</p>
+      <div class="strategy-flow n7">
+        <div class="sf-box"><b>AI is scaling</b><span>The governance surface expands.</span></div>
+        <div class="sf-arrow">→</div>
+        <div class="sf-box"><b>Visibility</b><span>Enterprises cannot see everything.</span></div>
+        <div class="sf-arrow">→</div>
+        <div class="sf-box"><b>Control</b><span>Manual oversight does not scale.</span></div>
+        <div class="sf-arrow">→</div>
+        <div class="sf-box"><b>Infrastructure</b><span>The control layer becomes part of deployment.</span></div>
+      </div>
+      <div class="position-card" style="margin-top:26px">
+        <p class="big">When AI becomes <em>infrastructure,</em> governance must become infrastructure too.</p>
+        <p class="sub">That is the commercial thesis this case study is testing.</p>
+      </div>
+    </section>
+
+  </main>
+</div></div>
+
+<section class="bottom-cta"><div class="inner">
+  <span class="num mono">Case study 03 / next</span>
+  <h2>From GTM strategy to <em>systems thinking.</em></h2>
+  <p>The final piece in the portfolio explores how an enterprise secures and governs AI as a connected system of identity, data, models, applications, agents and oversight.</p>
+  <div class="actions">
+    <a class="btn primary" href="security-index.html#work">Back to Selected Work ↗</a>
+    <a class="btn" href="security-case-study-2.html">Read Case Study 02 ↗</a>
+    <a class="btn" href="security-case-study-4.html">Next: Securing &amp; Governing AI ↗</a>
+  </div>
+</div></section>
+
+<footer><span>Divya Jyoti Mandal — Portfolio</span><span>Independent strategy case study / 2026</span><a href="#starting" class="mono">Back to top ↑</a></footer>
+
+<script>
+/* ---- hero signal-network canvas (matches index.html) ---- */
+const canvas = document.getElementById('netCanvas');
+const ctx = canvas.getContext('2d');
+let W,H,DPR,nodes=[];
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){
+  const hero = canvas.closest('.hero');
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = hero.clientWidth; H = hero.clientHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const count = Math.max(20, Math.min(46, Math.floor(W/32)));
+  nodes = Array.from({length:count}, ()=>({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: (Math.random()-0.5)*0.26, vy: (Math.random()-0.5)*0.2, r: Math.random()*1.5+0.8
+  }));
+}
+window.addEventListener('resize', resize);
+document.addEventListener('fullscreenchange', resize);
+resize();
+function step(){
+  ctx.clearRect(0,0,W,H);
+  for(const n of nodes){
+    n.x+=n.vx; n.y+=n.vy;
+    if(n.x<0||n.x>W) n.vx*=-1;
+    if(n.y<0||n.y>H) n.vy*=-1;
+  }
+  const maxDist=130;
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<maxDist){
+      ctx.strokeStyle=`rgba(62,232,171,${(1-dist/maxDist)*0.28})`; ctx.lineWidth=0.6;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
+  }
+  for(const n of nodes){ ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fillStyle='rgba(62,232,171,0.7)'; ctx.fill(); }
+  if(!reduced) requestAnimationFrame(step);
+}
+step();
+
+/* ---- reveal ---- */
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+els.forEach(el=>io.observe(el));
+
+/* ---- TOC active state ---- */
+const tocLinks=[...document.querySelectorAll('.toc a[href^="#"]')];
+const secs=tocLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    tocLinks.forEach(l=>l.classList.remove('active'));
+    const l=tocLinks.find(l=>l.getAttribute('href')==='#'+e.target.id);
+    if(l) l.classList.add('active');
+  }
+}),{rootMargin:'-15% 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
