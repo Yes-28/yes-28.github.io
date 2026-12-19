@@ -223,6 +223,20 @@ footer a{text-decoration:none}
 .rs .t:last-child{grid-column:1/-1;min-height:120px}
 @media(max-width:900px){.rs{grid-template-columns:1fr 1fr}.rs .big{grid-column:span 2;grid-row:auto}}
 @media(max-width:560px){.rs{grid-template-columns:1fr}.rs .big{grid-column:auto}}
+.trk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trk .tk{display:flex;flex-direction:column;gap:12px;min-height:300px;text-decoration:none;transition:transform .5s var(--ease),background .3s}
+.trk .tk:hover{transform:translateY(-6px);background:var(--panel2)}
+.trk h3{font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.025em;max-width:22ch;margin-top:6px}
+.trk .f{margin:0;color:#c3c4cd;font-size:15px}
+.trk .tk-t{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-size:15px}
+.trk .tk-t b{color:var(--b);font-weight:500}
+.trk .tk .mono{padding-right:30px}
+.trk .go{position:absolute;top:20px;right:22px;font-size:20px;color:var(--mute);transition:transform .4s var(--ease),color .3s}
+.trk .tk:hover .go{transform:translate(3px,-3px);color:var(--ink)}
+.trk-p{margin:22px 0 0;color:var(--mute);font-size:15px;max-width:90ch}
+.trk-p .mono{display:block;margin-bottom:6px}
+@media(max-width:980px){.trk{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.trk{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1.kin .c{transform:none;opacity:1}.rv{opacity:1;transform:none}.mqt{flex-wrap:wrap;width:auto}}
 </style>
 </head>
@@ -233,7 +247,7 @@ footer a{text-decoration:none}
 <header>
  <nav class="navp" aria-label="Main">
   <a class="me" href="#top">DJ Mandal</a>
-  <a class="l" href="#work">Work</a><a class="l" href="#ai">AI</a><a class="l" href="#research">Research</a><a class="l" href="#views">Views</a><a class="l" href="#path">Path</a>
+  <a class="l" href="#work">Work</a><a class="l" href="#ai">AI</a><a class="l" href="#research">Research</a><a class="l" href="#tracking">Tracking</a><a class="l" href="#views">Views</a><a class="l" href="#path">Path</a>
   <a class="cta mag" href="#contact" data-cur="Talk">Let's talk</a>
  </nav>
 </header>
@@ -321,6 +335,21 @@ footer a{text-decoration:none}
    <a class="t rv" style="--d:.2s" href="security-case-study-4.html" data-cur="Read"><span class="mono">04 · Architecture</span><h3>How an enterprise secures and governs AI</h3><span class="go">↗</span></a>
    <a class="t rv" style="--d:.25s" href="security-market-brief.html" data-cur="Read"><span class="mono">Brief · market &amp; vendors</span><h3>Frameworks, market sizing and who's funding AI governance</h3><span class="go">↗</span></a>
   </div>
+ </div>
+</section>
+
+<section id="tracking" aria-labelledby="th">
+ <div class="wrap">
+  <div class="sh rv"><h2 id="th">What I'm <em class="s grad">tracking</em></h2><p>The research shaping how B2B buying works right now, and what I'm doing about it. Updated December 2026.</p></div>
+  <div class="trk">
+   <a class="t rv tk" style="--d:0.00s" href="https://www.demandgenreport.com/industry-news/news-brief/6sense-vendors-need-to-be-known-and-preferred-before-the-buying-journey-begins/55214/" target="_blank" rel="noopener" data-cur="Source"><span class="mono">6sense · 2026 Buyer Experience Report</span><h3>The shortlist is decided before you're called</h3><p class="f">The pre-contact favourite wins 82% of the time, the winner was on the Day-1 shortlist 92% of the time, and first seller contact lands about 59% of the way into a 10-month cycle.</p><p class="tk-t"><b>My take:</b> webinars and workshops are shortlist-building, not lead capture. The room is where you get onto Day-1 lists.</p><span class="go">↗</span></a>
+   <a class="t rv tk" style="--d:0.05s" href="https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights" target="_blank" rel="noopener" data-cur="Source"><span class="mono">Gartner · B2B buying surveys, 2026</span><h3>Buyers go rep-free, then come back to check the AI</h3><p class="f">67% of B2B buyers prefer a rep-free experience and 45% used AI in a recent purchase, yet 69% still turn to sales reps to validate AI-generated insights.</p><p class="tk-t"><b>My take:</b> content must work without a rep in the room, and reps become the validation layer. Enablement turns modular and agent-ready.</p><span class="go">↗</span></a>
+   <a class="t rv tk" style="--d:0.10s" href="https://www.forrester.com/blogs/state-of-business-buying-2026/" target="_blank" rel="noopener" data-cur="Source"><span class="mono">Forrester · The State of Business Buying, 2026</span><h3>Proof, not promises, and procurement is in the room</h3><p class="f">94% of business buyers use AI while buying, then validate it with peers and experts; procurement is a decision-maker in 53% of buying cycles.</p><p class="tk-t"><b>My take:</b> procurement is a persona now. Risk-reduction proof beats feature claims, the same lesson I learned selling to CISOs.</p><span class="go">↗</span></a>
+   <a class="t rv tk" style="--d:0.15s" href="https://dreamdata.io/blog/linkedin-ads-benchmarks" target="_blank" rel="noopener" data-cur="Source"><span class="mono">Dreamdata · LinkedIn Ads Benchmarks, 2026</span><h3>Most of the journey happens before your pipeline does</h3><p class="f">The average B2B journey grew from 211 to 272 days, with 88 touchpoints, and 81% of it now happens before a sales pipeline exists.</p><p class="tk-t"><b>My take:</b> attribution that starts at MQL misses most of the story. Report influenced pipeline and account engagement, not last click.</p><span class="go">↗</span></a>
+   <a class="t rv tk" style="--d:0.20s" href="https://www.marketingweek.com/peter-weinberg-jon-lombardo-95-5-rule" target="_blank" rel="noopener" data-cur="Source"><span class="mono">LinkedIn B2B Institute × Ehrenberg-Bass · the 95:5 rule</span><h3>95% of your market isn't buying this quarter</h3><p class="f">Only about 5% of B2B buyers are in market at any time; the rest won't buy for months or years, so marketing's job is to be remembered when they do.</p><p class="tk-t"><b>My take:</b> read it next to 6sense. If most buyers aren't in market and winners are picked pre-contact, brand and memory are pipeline work.</p><span class="go">↗</span></a>
+   <a class="t rv tk" style="--d:0.25s" href="https://learn.g2.com/ai-search-surging-for-b2b-buyers" target="_blank" rel="noopener" data-cur="Source"><span class="mono">G2 buyer survey · GEO research (Aggarwal et al.)</span><h3>If the AI doesn't name you, you're off the RFP</h3><p class="f">Half of software buyers now start their journey in an AI chatbot instead of Google. Generative Engine Optimization research shows content can be shaped to be cited in AI answers.</p><p class="tk-t"><b>My take:</b> write for retrieval. Clear claims, honest comparisons and cited numbers get quoted; vague category copy disappears.</p><span class="go">↗</span></a>
+  </div>
+  <p class="trk-p rv"><span class="mono">Voices I follow</span> April Dunford (positioning) · Kerry Cunningham (6sense buyer research) · Peter Weinberg &amp; Jon Lombardo (95:5) · Elena Verna (growth) · Kyle Poyar (Growth Unhinged) · Emily Kramer (MKT1) · Mark Ritson (effectiveness)</p>
  </div>
 </section>
 
@@ -432,7 +461,7 @@ document.querySelectorAll('[data-n]').forEach(b=>numObs.observe(b));
 // nav active + path progress
 const links=[...document.querySelectorAll('.navp a.l')];
 const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['glance','work','ai','research','views','path','contact'].forEach(id=>secObs.observe(document.getElementById(id)));
+['glance','work','ai','research','tracking','views','path','contact'].forEach(id=>secObs.observe(document.getElementById(id)));
 const pathEl=document.getElementById('pathEl'),pts=[...pathEl.querySelectorAll('article')];
 const onScroll=()=>{const r=pathEl.getBoundingClientRect(),vh=innerHeight;const mobile=innerWidth<=900;
  const p=Math.max(0,Math.min(1,mobile?(vh*.7-r.top)/r.height:(vh*.85-r.top)/(vh*.5)));pathEl.style.setProperty('--p',p);
