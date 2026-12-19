@@ -165,6 +165,7 @@ details.cs[open] .pl{transform:rotate(45deg)}
 .ag{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:10px;min-height:150px;padding:16px 14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .3s,background .3s}
 .ag::before{content:"";position:absolute;top:-26px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:background .3s,border-color .3s,box-shadow .3s}
 .ag .n{font:500 11.5px var(--mono);color:var(--dim)}
+.ag{cursor:pointer;text-decoration:none;color:inherit}.ag .tr{margin-top:auto;font:500 11px var(--mono);color:var(--b);opacity:.7}.ag:hover .tr,.ag.on .tr{opacity:1}
 .ag b{font-weight:600;font-size:16px;letter-spacing:-.01em}
 .ag small{color:var(--mute);font-size:13.5px;line-height:1.4}
 .ag:hover,.ag:focus-visible,.ag.on{transform:translateY(-8px);border-color:rgba(94,226,240,.55);background:#141a24}
@@ -320,6 +321,7 @@ footer a{text-decoration:none}
    </div>
    <div class="rail" id="rail"><i class="pulse" aria-hidden="true"></i></div>
    <div class="railcap"><span class="mono">2027 roadmap · seven agents, one workflow each</span><span class="mono" id="agnote">Hover an agent</span></div>
+   <div style="margin-top:22px"><a class="btn" href="agents.html" data-cur="Open" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#08090b;font-weight:600;text-decoration:none">Open the Agent Lab: try all seven live →</a></div>
   </div>
  </div>
 </section>
@@ -441,7 +443,7 @@ document.querySelectorAll('details.cs').forEach(d=>d.addEventListener('toggle',(
 // agents
 const ag=[["Bids","Drafts proposal sections from past wins"],["Slides","Builds first-pass decks from a brief"],["Webinars","Plans, promotes and follows up sessions"],["Events","Runs logistics and supplier briefs"],["Stories","Turns interviews into case studies"],["Content","Drafts posts, pages and emails"],["Performance","Reports what's working, weekly"]];
 const rail=document.getElementById('rail'),note=document.getElementById('agnote');
-rail.insertAdjacentHTML('beforeend',ag.map((a,i)=>`<button class="ag" type="button" data-cur="Agent"><span class="n">A0${i+1}</span><b>${a[0]}</b><small>${a[1]}</small></button>`).join(''));
+rail.insertAdjacentHTML('beforeend',ag.map((a,i)=>`<a class="ag" href="agents.html#${a[0].toLowerCase()}" data-cur="Try it"><span class="n">A0${i+1}</span><b>${a[0]}</b><small>${a[1]}</small><span class="tr">Try it →</span></a>`).join(''));
 const agBtns=[...rail.querySelectorAll('.ag')];let auto=0,timer=null,hovering=false;
 const light=i=>{agBtns.forEach((b,j)=>b.classList.toggle('on',j===i));note.textContent=`A0${i+1} · ${ag[i][0]} agent`};
 agBtns.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{hovering=true;light(i)});b.addEventListener('focus',()=>light(i));b.addEventListener('mouseleave',()=>{hovering=false})});

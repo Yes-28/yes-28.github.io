@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Lab · DJ Mandal</title>
+<meta name="description" content="Seven marketing agents by Divya Jyoti Mandal (DJ). Each one reads your context, finds the people, builds the master plan, drafts the messages and runs on a timeline. Try the sneak peek, then request the full agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090b;--panel:#101116;--panel2:#15161d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--ink:#f3f3ef;--mute:#8d8e98;--dim:#5d5e68;--a:#8f9dff;--b:#5ee2f0;--live:#b9f56a;--warn:#ffb86b;--bad:#ff7a90;--teams:#7b83eb;--ease:cubic-bezier(.2,.8,.2,1);--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}::selection{background:var(--a);color:#08090b}
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400}
+.grad{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:40;background:rgba(8,9,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+header a{text-decoration:none}.back{color:var(--mute);font-size:14px}.back:hover{color:var(--ink)}
+.cta{font-size:14px;font-weight:600;background:var(--ink);color:#08090b;padding:8px 14px;border-radius:999px}
+.hero{padding:64px 0 30px;position:relative;overflow:hidden}
+.hero h1{margin:14px 0 0;font-size:clamp(44px,7vw,100px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+.hero p{margin:22px 0 0;max-width:66ch;color:#b9bac4;font-size:clamp(16px,1.4vw,19px)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.flow span{font:500 12px var(--mono);padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:#c9cad3}
+.flow span b{color:var(--b);font-weight:500;margin-right:6px}
+.aur{position:absolute;inset:0;pointer-events:none;filter:blur(90px);opacity:.45}.aur b{position:absolute;border-radius:50%}
+.aur b:nth-child(1){width:40vw;height:40vw;left:55%;top:-30%;background:#3b3fd9}.aur b:nth-child(2){width:26vw;height:26vw;left:78%;top:10%;background:#0f8ea0}
+.lab{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;padding:16px 0 80px}
+.rail{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.rail button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid transparent;transition:background .25s,border-color .25s}
+.rail button:hover{background:var(--panel)}.rail button:focus-visible{outline:2px solid var(--a)}
+.rail button[aria-selected="true"]{background:var(--panel2);border-color:var(--line2)}
+.rail .n{font:500 11px var(--mono);color:var(--dim);width:26px}
+.rail b{font-weight:500}.rail small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.rail button[aria-selected="true"] .n{color:var(--b)}
+.pane{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:clamp(18px,3vw,34px);min-width:0}
+.pane h2{margin:6px 0 10px;font-size:clamp(30px,3.6vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1.02}
+.pane .lead{color:#c3c4cd;max-width:74ch;margin:0}
+.ints{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.ints .lbl{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.lg{display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;text-align:center}
+.lg i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--sans);color:#fff;font-style:normal;box-shadow:0 6px 18px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.lg span{font-size:11px;color:#b9bac4;line-height:1.2}
+details.ctx{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:#0c0d12;margin-top:14px}
+details.ctx>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14.5px}
+details.ctx>summary::-webkit-details-marker{display:none}
+details.ctx>summary b{font-weight:500}details.ctx>summary em{font-style:normal;font:500 11.5px var(--mono);color:var(--b)}
+details.ctx[open]>summary{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{font:500 11.5px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:#c9cad3;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--b);display:inline-block}
+.sec{margin-top:28px}
+.sec>h3{margin:0 0 4px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.sec>p.sub{margin:0 0 12px;color:var(--mute);font-size:14px}
+.step{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font:500 11px var(--mono);background:var(--ink);color:#08090b;margin-right:8px;vertical-align:2px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot{border:1px dashed var(--line2);border-radius:16px;padding:14px;background:#0c0d12;transition:border-color .2s,background .2s;min-width:0}
+.slot.drag{border-color:var(--b);background:rgba(94,226,240,.06)}
+.slot-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.slot-h b{font-weight:500;font-size:15px}.slot-h small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.kind{font:500 10.5px var(--mono);color:var(--dim);border:1px solid var(--line);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.files{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.files li{display:flex;gap:8px;align-items:center;font-size:13px;color:#cfd0d8;min-width:0}
+.files li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files li em{font-style:normal;font:500 10.5px var(--mono);color:var(--dim);margin-left:auto;white-space:nowrap}
+.files li.bin em{color:var(--warn)}
+.ficon{flex:0 0 auto;width:18px;height:18px;border-radius:5px;background:var(--panel2);border:1px solid var(--line2);font:600 8px var(--mono);display:grid;place-items:center;color:var(--b);overflow:hidden}
+.slot-a{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn{all:unset;cursor:pointer;font:500 12px var(--sans);padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:#d3d4dc}
+.sbtn:hover{border-color:var(--ink)}.sbtn:focus-visible,.sbtn:focus-within{outline:2px solid var(--a)}
+.empty{color:var(--dim);font-size:13px;margin:10px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;background:var(--ink);color:#08090b;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible{outline:2px solid var(--a);outline-offset:2px}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);font-weight:500}
+.btn.sm{padding:7px 12px;font-size:13px}
+.note{color:var(--mute);font-size:12.5px;margin-top:8px}
+.log{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#07080a;padding:12px 14px;font:13px/1.7 var(--mono);color:#b9bac4;display:none}
+.log.on{display:block}.log div{opacity:0;animation:fade .3s var(--ease) forwards}.log div b{color:var(--live);font-weight:500}.log div i{font-style:normal;color:var(--b)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.res{display:none;margin-top:16px}.res.on{display:block;animation:fade .4s var(--ease)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{all:unset;cursor:pointer;padding:9px 14px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--b)}.tabs button:focus-visible{outline:2px solid var(--a)}
+.tabs button sup{font:500 10px var(--mono);color:var(--b);margin-left:4px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{border:1px solid var(--line2);border-radius:12px;padding:10px 14px;min-width:118px}.stat b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em}.stat span{color:var(--mute);font-size:12.5px}
+h4{margin:18px 0 8px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--b)}
+h4 .hint{text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--mute);font-size:12.5px}
+.res p,.pp{margin:6px 0;color:#d3d4dc;font-size:14.5px}
+.tblw{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:#d3d4dc}
+.tbl tr:last-child td{border-bottom:0}
+.tbl select{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:4px 6px;font:inherit;font-size:13px;max-width:190px;width:auto}
+.pill{display:inline-block;font:500 11px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.pill.m{color:var(--bad);border-color:rgba(255,122,144,.4)}.pill.s{color:var(--warn);border-color:rgba(255,184,107,.4)}.pill.ok{color:var(--live);border-color:rgba(185,245,106,.4)}.pill.g{color:var(--a);border-color:rgba(143,157,255,.45)}
+.learned{outline:1px solid rgba(185,245,106,.6);border-radius:8px}
+.small{font-size:12.5px;color:var(--mute)}
+.slides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,#171a33,#101116 70%);border:1px solid var(--line2);padding:12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.slide .k{font:500 9.5px var(--mono);color:var(--mute)}.slide h5{margin:4px 0 0;font-size:12.5px;font-weight:600;line-height:1.22}
+.slide .pv{font:500 9.5px var(--mono);color:var(--b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.msg{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0c0d12;min-width:0}
+.msg-h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.msg-h .app{font:600 10px var(--mono);padding:3px 7px;border-radius:6px;color:#fff}
+.app.t{background:var(--teams)}.app.o{background:#0f6cbd}
+.msg-b{padding:12px;white-space:pre-wrap;font-size:13.5px;color:#d3d4dc;line-height:1.55}
+.msg-b .at{color:var(--teams);font-weight:600}
+.gatebadge{margin-left:auto;font:500 10.5px var(--mono);color:var(--warn);white-space:nowrap}
+.tl{border-left:1px solid var(--line2);margin-left:6px;padding-left:16px}
+.tl div{position:relative;padding:6px 0;font-size:14px}.tl div::before{content:"";position:absolute;left:-21px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--b)}
+.tl div.g::before{background:var(--warn)}
+.tl b{font-weight:500}.tl span{color:var(--mute);font-size:13px;margin-left:8px}
+.arch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.arch div{border:1px solid var(--line);border-radius:14px;padding:12px;background:#0c0d12;position:relative}
+.arch b{display:block;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--b);margin-bottom:4px}
+.arch div:nth-child(5) b{color:var(--warn)}.arch div:nth-child(6) b{color:var(--live)}
+.arch p{margin:0;font-size:12.5px;color:#c3c4cd;line-height:1.45}
+.hl{background:rgba(255,122,144,.18);border-bottom:2px solid var(--bad);border-radius:3px;padding:0 2px;cursor:pointer}
+.hl.w{background:rgba(255,184,107,.15);border-bottom-color:var(--warn)}
+.prose{border:1px solid var(--line);border-radius:14px;padding:14px;line-height:1.7;font-size:14.5px;color:#d3d4dc;white-space:pre-wrap}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.bar span:first-child{width:150px;color:var(--mute);flex:0 0 auto}.bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--b));max-width:45%;min-width:2px}
+.mem{display:flex;flex-direction:column;gap:6px}
+.mem div{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px}
+.mem div span{flex:1}
+.acc{border:1px solid var(--line2);border-radius:18px;padding:16px;background:#0c0d12}
+.gate{margin-top:28px;border-radius:22px;padding:clamp(18px,3vw,30px);background:radial-gradient(600px 300px at 100% 0%,rgba(94,226,240,.16),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(91,43,181,.35),transparent 60%),#0e0f1a;border:1px solid var(--line2)}
+.gate h3{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.03em}
+.gate p{color:#c6c7d1;margin:8px 0 16px;max-width:64ch}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+label{display:block;font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:12px;color:var(--ink);font:inherit;font-size:14.5px;padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--a)}
+textarea{min-height:80px;resize:vertical}
+.src{margin-top:18px;color:var(--mute);font-size:13px}.src a{color:#c3c4cd}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:80;background:#14170f;border:1px solid rgba(185,245,106,.5);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;transition:all .3s var(--ease);pointer-events:none;max-width:min(560px,92vw)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1100px){.arch{grid-template-columns:repeat(3,minmax(0,1fr))}.slides{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.lab{grid-template-columns:1fr}.rail{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.rail button{flex:0 0 auto}.rail small{display:none}.msgs{grid-template-columns:1fr}}
+@media(max-width:640px){.slots,.row{grid-template-columns:1fr}.slides{grid-template-columns:1fr 1fr}.arch{grid-template-columns:1fr 1fr}.bar span:first-child{width:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.log div{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="back" href="index.html">← DJ Mandal · Portfolio</a><a class="cta" href="#gate">Get the full agents</a></div></header>
+
+<section class="hero"><div class="aur" aria-hidden="true"><b></b><b></b></div><div class="wrap" style="position:relative">
+ <span class="mono">Agent Lab · 7 agents · sneak peeks run in your browser</span>
+ <h1>Marketing, run <em class="s grad">with agents.</em></h1>
+ <p>Each agent works like a team member who has read everything: past emails, old files, the live brief. It works out who needs to be involved, builds the master plan, drafts the messages, and keeps the work moving to the deadline. People make the calls. Every correction you make becomes a rule it remembers.</p>
+ <div class="flow"><span><b>01</b>Drop context</span><span><b>02</b>Find the people</span><span><b>03</b>Plan + owners</span><span><b>04</b>Draft messages</span><span><b>05</b>Run to the timeline</span><span><b>06</b>Learn from edits</span></div>
+</div></section>
+
+<main class="wrap lab">
+ <nav class="rail" role="tablist" aria-label="Agents" id="rail"></nav>
+ <section class="pane" id="pane" role="tabpanel" aria-live="polite"></section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap">Built by Divya Jyoti Mandal (DJ). Sneak peeks run entirely in your browser: files you add are read on your device and never uploaded. Sample files use fictional companies and people. Full agents run on Claude with your own systems and a human sign-off. · <a href="index.html">Back to portfolio</a></div></footer>
+
+<script>
+/* ===== settings ===== */
+const EMAIL='divmandal557@gmail.com';
+const CAL_URL=''; // paste a Calendly or Google Calendar booking-page link here to switch "Book a call" to it
+
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const day0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const TODAY=day0(new Date());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtD=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function parseDates(t){const out=[];String(t).replace(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{4})\b/gi,(m,d,mo,y)=>{out.push({d:new Date(+y,MON[mo.toLowerCase()],+d),m})});String(t).replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g,(m,y,mo,d)=>{out.push({d:new Date(+y,+mo-1,+d),m})});return out}
+const field=(t,k)=>{const m=String(t).match(new RegExp('^\\s*'+k+'\\s*:\\s*(.+)$','im'));return m?m[1].trim():''};
+const num=s=>{const m=String(s).replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?+m[0]:NaN};
+const STOP=new Set('the and for with that this your our from into must shall should will have been their they them are was were what which when where how please provide describe supplier bidders bidder include including each any all its also within than then there these those other more most such only over under about after before being between both could does done here just like make many much need some still very would years year'.split(' '));
+const toks=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
+const jac=(a,b)=>{const A=new Set(toks(a)),B=new Set(toks(b));if(!A.size||!B.size)return 0;let i=0;A.forEach(x=>{if(B.has(x))i++});return i/(A.size+B.size-i)};
+const csv=t=>{const L=String(t).trim().split(/\r?\n/).filter(Boolean);const h=(L.shift()||'').split(',').map(x=>x.trim().toLowerCase());return L.map(l=>{const v=l.split(',').map(x=>x.trim());const o={};h.forEach((k,i)=>o[k]=v[i]);return o})};
+const allText=files=>(files||[]).filter(f=>!f.bin).map(f=>f.text).join('\n\n');
+const pctf=(a,b)=>b?Math.round(a/b*100):0;
+const first=n=>String(n).split(' ')[0];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3400)}
+
+/* people from email headers, signatures and named-role lines */
+function findPeople(files){const P=new Map();const add=(name,email,role,src)=>{name=String(name).replace(/["']/g,'').trim();if(!name||name.length<3)return;const k=name.toLowerCase();const p=P.get(k)||{name,email:'',role:'',src:new Set()};if(email&&!p.email)p.email=email.trim();if(role&&!p.role)p.role=role.trim();p.src.add(src);P.set(k,p)};
+ (files||[]).forEach(f=>{if(f.bin)return;const t=f.text;
+  t.replace(/^(?:approver|recipient|owner|speaker|contact|ae|requester)\s*:\s*([^,\n]+),\s*(.+)$/gim,(m,n,r)=>add(n,'',r,f.name));
+  t.replace(/^[—–-]{1,2}\s*([A-Z][\w.'-]+(?:\s+[A-Z][\w.'-]+){1,3}),\s*(.+)$/gm,(m,n,r)=>add(n,'',r,f.name));
+  t.replace(/^(From|To|Cc)\s*:\s*(.+)$/gim,(m,h,v)=>{v.split(/;/).forEach(x=>{const mm=x.match(/([^<;]+?)\s*<([^>]+)>/);if(mm)add(mm[1],mm[2],'',f.name)})});
+ });
+ return [...P.values()].map(p=>({...p,src:[...p.src].join(', ')})).filter(p=>p.role||p.email)}
+
+/* memory: every correction becomes a rule */
+let MEM={};try{MEM=JSON.parse(localStorage.getItem('djlab-mem')||'{}')}catch(e){MEM={}}
+const memFor=id=>{const m=(MEM[id]=MEM[id]||{});m.owner=m.owner||{};m.rules=m.rules||[];m.allow=m.allow||[];m.edits=m.edits||0;return m};
+const saveMem=()=>{try{localStorage.setItem('djlab-mem',JSON.stringify(MEM))}catch(e){}};
+
+/* ===== sample context (fictional companies and people) ===== */
+const F=(name,text)=>({name,text,size:text.length,sample:true,bin:!text});
+const S={
+bids:{
+ emails:[F('RE: Northwind RFQ kickoff.eml',`From: Nina Shah <nina.shah@example.com>
+To: Bid Desk <bids@example.com>
+Cc: Priya Nair <priya.nair@example.com>; Tom Ellis <tom.ellis@example.com>
+Subject: RE: Northwind RFQ kickoff
+
+Northwind have sent the RFQ. Tom owns the relationship. Priya, the security section is heavy again.
+-- Nina Shah, Bid Manager`),
+ F('Pricing sign-off route.eml',`From: Arjun Mehta <arjun.mehta@example.com>
+To: Nina Shah <nina.shah@example.com>
+Cc: Leo Grant <leo.grant@example.com>
+Subject: Pricing sign-off route
+
+Fixed price needs my sign-off and Leo must review any T&C exceptions.
+-- Arjun Mehta, Finance & Commercial Lead
+-- Leo Grant, Legal Counsel`),
+ F('Delivery approach.eml',`From: Sara Khan <sara.khan@example.com>
+To: Nina Shah <nina.shah@example.com>
+Cc: Maya Rao <maya.rao@example.com>; Priya Nair <priya.nair@example.com>
+Subject: Delivery approach
+
+We can reuse the Blue Harbour methodology. Maya owns the support model.
+-- Sara Khan, Delivery Lead
+-- Maya Rao, Customer Success Lead
+-- Priya Nair, Security Lead
+-- Tom Ellis, Account Executive`)],
+ library:[F('2025 RFP Blue Harbour (won).txt',`Q: Describe how client data is encrypted at rest and in transit.
+A: Data is encrypted at rest and in transit using industry-standard protocols, with keys held in the client's tenant.
+Q: Describe your implementation methodology, phases and governance.
+A: Four phases (discover, design, build, run) with a fortnightly steering group and stage gates.
+Q: Provide three references from similar projects.
+A: Three references from comparable migrations, each with a named contact.`),
+ F('2024 RFQ Fernway (lost).txt',`Q: Describe the post go-live support model and service levels.
+A: 24x5 support with priority-based response times and a named service manager.
+Q: Provide a fixed price with milestone payments.
+A: Fixed price split across five milestones, each tied to an acceptance test.`),
+ F('Security questionnaire 2025.pdf','')],
+ current:[F('Northwind RFQ 2027.txt',`3.1 The supplier shall provide a fixed-price proposal for the full migration scope, including a payment schedule tied to milestones.
+3.2 Responses must be submitted via the procurement portal no later than 15 March 2027, 17:00 GMT.
+3.3 The supplier must hold current ISO 27001 certification and describe how client data is encrypted at rest and in transit.
+3.4 Please describe your implementation methodology, including timeline, phases and governance.
+3.5 The supplier should provide three references from similar projects completed in the last five years.
+3.6 The proposed team shall include a named delivery lead with relevant certifications.
+3.7 The supplier must accept the buyer's standard terms and conditions or list any exceptions.
+3.8 Describe your post go-live support model, including service levels and response times.
+3.9 A clarification Q&A session will be held on 20 February 2027; questions must be sent in writing by 13 February 2027.`)],
+ master:[F('Master proposal - most reused answers.txt',`Win themes: one accountable team; a migration plan with exit tests at every phase; security built in, not bolted on.
+Q: Confirm ISO 27001 certification and describe security controls.
+A: ISO 27001 certified; certificate and statement of applicability attached; controls mapped to the buyer's policy.
+Q: Name the delivery lead and their certifications.
+A: A named delivery lead with platform certifications, supported by a deputy for continuity.`)]},
+slides:{
+ brief:[F('Brief - CIO first meeting.txt',`Topic: AI-ready data for SAP teams
+Audience: CIO
+Meeting: Sales first meeting
+Due: 2027-01-08
+Goal: Book a working session to map their starting point
+Requester: Tom Ellis, Account Executive`)],
+ decks:[F('Q3 partner pitch.txt',`Slide 1: Our joint customers want AI on their SAP data
+Slide 2: Governance, not cost, is what blocks AI
+Slide 3: Three phases, each with a clear exit test
+Slide 4: What the first 90 days look like`),
+ F('Data platform first meeting.txt',`Slide 1: Your peers are moving their data platforms this year
+Slide 2: Point fixes stall because nobody owns the whole problem
+Slide 3: One programme, not five projects
+Slide 4: One working session to map your starting point`),
+ F('Board update template.pptx','')],
+ proof:[F('Proof - Retail migration.txt',`Proof: A retailer moved finance reporting to one data platform; month-end close got faster and finance and IT now work from the same figures.
+Tags: data platform, finance, migration, SAP, reporting`),
+ F('Proof - Manufacturer AI governance.txt',`Proof: A manufacturer put AI governance in place before scaling AI use cases, so security approved the first three in one review cycle.
+Tags: AI governance, security, scaling use cases, CISO`)],
+ people:[F('Deck review thread.eml',`From: Tom Ellis <tom.ellis@example.com>
+To: Rhea Das <rhea.das@example.com>
+Cc: Ana Lopez <ana.lopez@example.com>
+Subject: CIO deck
+
+Rhea, can you design once the outline is agreed? Ana to brand-check.
+-- Tom Ellis, Account Executive
+-- Rhea Das, Presentation Designer
+-- Ana Lopez, Brand Manager`)]},
+webinars:{
+ brief:[F('Webinar brief.txt',`Topic: Getting AI projects past security review
+Audience: IT and data leaders
+Date: 2027-02-18
+Offer: A 30-minute readiness review
+Target meetings: 8`)],
+ past:[F('Report - September.txt','Registrations: 240\nAttended: 96\nMeetings: 7\nBest channel: partner email'),
+ F('Report - October.txt','Registrations: 180\nAttended: 81\nMeetings: 9\nBest channel: sales invites'),
+ F('Report - November.txt','Registrations: 310\nAttended: 105\nMeetings: 6\nBest channel: paid social')],
+ people:[F('Speakers confirmed.eml',`From: Meera Iyer <meera.iyer@example.com>
+To: Kiran Bose <kiran.bose@partner.example>
+Cc: Tom Ellis <tom.ellis@example.com>
+Subject: Speakers confirmed
+
+Kiran will co-present; Tom handles follow-up with target accounts. I run the platform and emails.
+-- Meera Iyer, Marketing Operations Manager
+-- Kiran Bose, Partner Solution Architect
+-- Tom Ellis, Account Executive`)],
+ regs:[F('Registrants so far.csv',`name,title,company,target
+A. Rao,CIO,Northwind Foods,yes
+B. Singh,Data Engineer,Fernway,no
+C. Gupta,Head of IT Security,Blue Harbour,yes
+D. Menon,Analyst,Kestrel Retail,no
+E. Paul,VP Data,Kestrel Retail,yes
+F. Joseph,Director of Infrastructure,Alder Health,no
+G. Iqbal,Student,University,no
+H. Varma,Chief Data Officer,Fernway,yes`)]},
+events:{
+ brief:[F('Event brief.txt',`Format: Executive roundtable
+City: Hyderabad
+Date: 2027-02-25
+Guests: 14
+Budget: 6000
+Owner: Meera Iyer, Field Marketing Manager`)],
+ past:[F('Recap - Mumbai roundtable.txt','Cost: 5200\nGuests: 12\nMeetings: 5'),F('Recap - Bengaluru lunch.txt','Cost: 6100\nGuests: 16\nMeetings: 4')],
+ suppliers:[F('Quote - Harbour Hall venue.eml',`From: Events Team <events@harbourhall.example>
+To: Meera Iyer <meera.iyer@example.com>
+Subject: Private dining quote
+
+Private dining for 14, dinner and room. Quote: 3,400
+-- Riya Kapoor, Venue Events Manager`),
+ F('Quote - Brightframe AV.eml',`From: Brightframe AV <hello@brightframe.example>
+To: Meera Iyer <meera.iyer@example.com>
+Subject: AV quote
+
+One screen, two mics, technician. Quote: 650
+-- Dev Malhotra, AV Account Manager`)],
+ accounts:[F('Target accounts.csv',`account,tier,owner
+Northwind Foods,1,Tom Ellis
+Blue Harbour,1,Tom Ellis
+Fernway,1,Asha Pillai
+Kestrel Retail,2,Asha Pillai
+Alder Health,2,Rohit Sen
+Lumen Bank,1,Rohit Sen
+Orbit Telecom,2,Tom Ellis
+Pinecrest Energy,2,Rohit Sen`)]},
+stories:{
+ transcript:[F('Interview - Northwind finance.txt',`Before, our reporting took two weeks every month and nobody trusted the numbers.
+We looked at three partners. "They were the only ones who asked about our audit process before talking about tools."
+The migration ran in three phases over five months.
+"For the first time, finance and IT are looking at the same figures."
+Month-end close is now four days faster and the team stopped maintaining 40 spreadsheets.
+Next we want to put forecasting on the same data.`)],
+ crm:[F('Deal notes.txt',`Customer: Northwind Foods
+Industry: Food manufacturing
+Offer: Finance data migration
+AE: Tom Ellis, Account Executive
+Go-live: 2026-10-01`)],
+ approvals:[F('RE: case study request.eml',`From: Hannah Cole <hannah.cole@northwind.example>
+To: Tom Ellis <tom.ellis@example.com>
+Subject: RE: case study
+
+Happy to help. Our comms team must approve quotes and the logo before anything goes live.
+-- Hannah Cole, Head of Finance Systems
+-- Omar Farouk, Corporate Communications`)],
+ template:[F('Best case study - structure.txt',`Headline
+Snapshot
+Challenge
+Why us
+What we did
+Results
+What is next`)]},
+content:{
+ guide:[F('Brand voice guide.txt',`Avoid: synergy, leverage, world-class, game-changer, seamless, unlock
+Say: plain verbs, the reader's problem first, one idea per paragraph
+Approver: Ana Lopez, Brand Manager
+Approver: Kabir Sen, Product Marketing Manager`)],
+ top:[F('Top post 1.txt','Engagement: high\nMost AI pilots do not fail on the model. They fail at the security review. Here is the checklist we now run first.'),
+ F('Top post 2.txt','Engagement: high\nWhy do buyers shortlist before they talk to sales? Because they can. So the shortlist is the real battleground.'),
+ F('Top post 3.txt','Engagement: high\nWe stopped writing case studies about features. We started writing them about the Tuesday morning the customer got back.')],
+ source:[F('Webinar summary.txt',`Most AI projects stall at security review, not at the model.
+Teams that bring security in at kickoff ship their first use case sooner.
+A short readiness checklist removes most of the back-and-forth.
+Governance is what lets a second and third use case move fast.`)],
+ draft:[F('Draft post.txt',`In today's fast-paced world, businesses need to leverage cutting-edge AI to unlock seamless growth. Our robust, best-in-class platform is a game-changer that empowers teams to supercharge their workflows. It was designed by experts and is trusted by many leading companies. Let's dive in and explore how we can help you transform your business.`)]},
+performance:{
+ crm:[F('Weekly funnel export.csv',`week,channel,spend,leads,mqls,sqls,meetings,pipeline
+W1,LinkedIn Ads,4200,120,48,14,9,96000
+W1,Google Ads,3100,140,35,8,5,41000
+W1,Webinars,1500,210,92,21,15,152000
+W1,Outbound,2000,60,22,9,7,63000
+W2,LinkedIn Ads,4300,118,51,17,11,121000
+W2,Google Ads,3300,150,30,5,3,22000
+W2,Webinars,1400,190,88,24,17,171000
+W2,Outbound,2000,58,24,10,8,70000`)],
+ targets:[F('Targets.txt',`Cost per meeting target: 250
+SQLs per week target: 50
+Pipeline per week target: 350000`)],
+ last:[F('Last week report.txt',`Action: Move budget from Google Ads to Webinars
+Recipient: Rohan Verma, VP Marketing
+Recipient: Asha Pillai, Sales Director
+Owner: Meera Iyer, Marketing Operations Manager`)],
+ ads:[F('Google Ads export.xlsx',''),F('LinkedIn campaign export.xlsx','')]}
+};
+
+/* ===== agent definitions ===== */
+const AG=[
+{id:'bids',n:'A01',name:'Bids',tag:'RFQ to plan, owners, drafts',
+ h:'From a new RFQ to a <em class="s grad">staffed bid plan</em>, before the kickoff call.',
+ lead:'The Bids agent reads the live RFQ, past bid emails, your old RFPs and the most-reused answers. It splits the RFQ into requirements, reuses answers that worked before, works out who owns each section from the email threads, and runs the timeline back from the deadline in Teams and Outlook.',
+ int:['Outlook','Teams','SharePoint','Excel','HubSpot / CRM','Calendar'],
+ slots:[{k:'emails',label:'Past bid emails',kind:'Folder',hint:'Threads with the bid team, so it knows who does what'},{k:'library',label:'Old RFPs & RFQs',kind:'Folder',hint:'Past questions and answers it can reuse'},{k:'current',label:'Current RFQ',kind:'File',hint:'The tender you are answering now'},{k:'master',label:'Most-referenced proposal',kind:'File',hint:'Your best answers and win themes'}],
+ roles:{Security:/security/i,Pricing:/finance|commercial|pricing/i,Legal:/legal|counsel/i,Delivery:/delivery/i,Support:/customer success|service|support/i,Experience:/account executive|marketing/i,Submission:/bid manager/i,General:/bid manager/i,Decision:/account executive|sales/i,Review:/bid manager/i},
+ fallback:'Bid manager',
+ arch:[['Trigger','A new RFQ lands in the bids inbox or SharePoint'],['Reads','RFQ, past RFPs, bid threads, CRM deal'],['Thinks','Claude with your bid playbook and win themes'],['Acts','Teams channel, Excel master plan, Outlook nudges'],['Human gate','Bid / no-bid, pricing, legal, final sign-off'],['Learns','Win/loss and every edit become rules']],
+ src:[['Taskade: RFP response agent pattern','https://www.taskade.com/agents/sales/rfp-response-agent'],['bidforge-agent (open source)','https://awesome.ecosyste.ms/projects/github.com%2Fmanojmallick%2Fbidforge-agent'],['GitHub: rfp-automation topic','https://github.com/topics/rfp-automation'],['V7: compliance matrix from a knowledge hub','https://www.v7labs.com/go/agents/rfp-response-generation-agent']]},
+{id:'slides',n:'A02',name:'Slides',tag:'Brief to outline, reuse, review',
+ h:'A brief in, a <em class="s grad">sourced outline</em> and a review plan out.',
+ lead:'The Slides agent reads the brief, your previous decks and the proof library. It picks the story for the audience, reuses slides that already exist, attaches the best proof point, and routes the outline to the designer and the brand check with dates.',
+ int:['SharePoint / Drive','PowerPoint / Slides','Teams','Outlook','Brand template'],
+ slots:[{k:'brief',label:'Brief',kind:'File',hint:'Topic, audience, meeting, due date, goal'},{k:'decks',label:'Previous decks',kind:'Folder',hint:'Slides it can reuse instead of rewriting'},{k:'proof',label:'Proof library',kind:'Folder',hint:'Case studies and results it can cite'},{k:'people',label:'Review emails',kind:'Folder',hint:'Who designs, who reviews, who signs off'}],
+ roles:{Outline:/account executive|marketing/i,Design:/design/i,Proof:/account executive/i,Brand:/brand/i,Final:/account executive/i},fallback:'Marketing',
+ arch:[['Trigger','A brief is filed in Teams or the CRM'],['Reads','Brief, slide library, proof library'],['Thinks','Claude picks the story arc and the proof'],['Acts','Outline in your template, review tasks, Teams note'],['Human gate','Presenter agrees the story; brand signs off'],['Learns','Slides people keep become the default']],
+ src:[['Presenton (open source, Apache 2.0)','https://github.com/presenton/presenton'],['PPT Agent (open source, MIT)','https://github.com/cobacha/ppt-agent'],['ALLWEONE presentation-ai','https://github.com/allweonedev/presentation-ai']]},
+{id:'webinars',n:'A03',name:'Webinars',tag:'Plan, promote, follow up',
+ h:'A webinar that <em class="s grad">runs itself</em> to the date, then follows up.',
+ lead:'The Webinars agent reads the brief, past webinar results, speaker threads and the live registrant list. It sets a registration target from your own history, runs the promotion calendar, flags the registrants sales should call personally, and tiers the follow-up.',
+ int:['Zoom / Teams Webinars','HubSpot / Marketo','Outlook','Teams','Calendar','Excel'],
+ slots:[{k:'brief',label:'Webinar brief',kind:'File',hint:'Topic, audience, date, offer, meeting target'},{k:'past',label:'Past webinar reports',kind:'Folder',hint:'Registrations, attendance, meetings'},{k:'people',label:'Speaker & partner emails',kind:'Folder',hint:'Who presents, who follows up'},{k:'regs',label:'Registrant list',kind:'File',hint:'CSV: name, title, company, target'}],
+ roles:{Setup:/operations/i,Speakers:/partner|architect/i,Promotion:/operations/i,Sales:/account executive|sales/i,Followup:/account executive|sales/i},fallback:'Marketing ops',
+ arch:[['Trigger','Webinar date agreed'],['Reads','Brief, past results, registrants, CRM'],['Thinks','Claude sets targets and copy from your history'],['Acts','Calendar, emails, Teams nudges, CRM tags'],['Human gate','Topic, offer, who gets a personal call'],['Learns','What drove attendance and meetings']],
+ src:[['ClickUp: multi-agent webinar operations','https://clickup.com/clickup-inspiration/ai-webinar-operations'],['Taskade: webinar planning agents','https://www.taskade.com/automate/multi-agent/webinar-planning-automation'],['Lyzr: AI webinar agent','https://www.lyzr.ai/blueprints/marketing/ai-webinar-agent/']]},
+{id:'events',n:'A04',name:'Events',tag:'Budget, suppliers, invites',
+ h:'Field events with the <em class="s grad">budget, suppliers and invites</em> handled.',
+ lead:'The Events agent reads the brief, past event recaps, supplier quotes and the target account list. It checks quotes against the budget, benchmarks cost per meeting from your past events, gives each sales owner their invite list, and keeps the countdown on track.',
+ int:['Outlook','Teams','Excel','HubSpot / CRM','Calendar'],
+ slots:[{k:'brief',label:'Event brief',kind:'File',hint:'Format, city, date, guests, budget'},{k:'past',label:'Past event recaps',kind:'Folder',hint:'Cost, guests and meetings from past events'},{k:'suppliers',label:'Supplier quotes',kind:'Folder',hint:'Venue, AV, catering emails'},{k:'accounts',label:'Target accounts',kind:'File',hint:'CSV: account, tier, sales owner'}],
+ roles:{Planning:/field marketing/i,Venue:/field marketing/i,Invites:/account owner|sales/i,Ops:/field marketing/i,Report:/field marketing/i},fallback:'Field marketing',
+ arch:[['Trigger','Event approved in the plan'],['Reads','Brief, recaps, quotes, target accounts'],['Thinks','Claude checks budget fit and invite coverage'],['Acts','Supplier replies, owner invite lists, countdown'],['Human gate','Contracts, guest list, the conversations'],['Learns','Cost per meeting by format and city']],
+ src:[['ClickUp: AI-native event execution playbook','https://clickup.com/general-resources/how-ai-native-orgs-execute-events'],['n8n: event marketing content workflow','https://n8n.io/workflows/10220']]},
+{id:'stories',n:'A05',name:'Stories',tag:'Interview to approved case study',
+ h:'From interview to <em class="s grad">customer-approved</em> case study.',
+ lead:'The Stories agent reads the transcript, the deal notes, the approval thread and your best case study. It builds a source table before it writes a word, follows your proven structure, and routes every quote and number to the customer for sign-off.',
+ int:['Teams / Gong recordings','HubSpot / CRM','Outlook','SharePoint','Website CMS'],
+ slots:[{k:'transcript',label:'Interview transcript',kind:'File',hint:'Notes or a call transcript'},{k:'crm',label:'Deal notes',kind:'Folder',hint:'Customer, offer, AE, go-live'},{k:'approvals',label:'Approval emails',kind:'Folder',hint:'Who must approve quotes and the logo'},{k:'template',label:'Best past case study',kind:'File',hint:'The structure that worked'}],
+ roles:{Draft:/account executive|marketing/i,Customer:/finance|head of|customer/i,Comms:/communications/i,Publish:/account executive|marketing/i},fallback:'Customer marketing',
+ arch:[['Trigger','Deal marked live in the CRM'],['Reads','Call recording, deal notes, approvals'],['Thinks','Claude extracts claims with their source'],['Acts','Draft, approval emails, publish tasks'],['Human gate','Customer approves every quote and number'],['Learns','Which stories sales actually uses']],
+ src:[['ChatPRD: source table before prose','https://www.chatprd.ai/how-i-ai/workflows/how-to-automate-case-study-creation-with-an-ai-note-taker-and-a-custom-gpt'],['Jasper: case study agent','https://www.jasper.ai/agents/case-study'],['HubSpot: case study generator','https://www.hubspot.com/products/content/case-study-generator?app=1']]},
+{id:'content',n:'A06',name:'Content',tag:'Voice check and repurposing',
+ h:'Content that sounds like you, <em class="s grad">checked before</em> anyone sees it.',
+ lead:'The Content agent reads your voice guide, your best-performing posts and the source material. It checks any draft against your rules, then turns one source into a week of assets with hooks in the style that already works for you, and routes them to approvers.',
+ int:['LinkedIn','HubSpot','Word / Google Docs','Teams','Notion'],
+ slots:[{k:'guide',label:'Brand voice guide',kind:'File',hint:'Words to avoid, how to sound, approvers'},{k:'top',label:'Best-performing posts',kind:'Folder',hint:'So it copies what works'},{k:'source',label:'Source material',kind:'File',hint:'Webinar, report or interview to repurpose'},{k:'draft',label:'Draft to check',kind:'File',hint:'Any post, email or page'}],
+ roles:{Write:/product marketing/i,Brand:/brand/i,Publish:/product marketing/i},fallback:'Content lead',
+ arch:[['Trigger','New source material or a draft'],['Reads','Voice guide, top posts, source'],['Thinks','Claude drafts in your voice'],['Acts','Checked drafts, calendar, approval tasks'],['Human gate','What we say; names, logos, numbers'],['Learns','Allowed words and what performs']],
+ src:[['marketingskills: copywriting and AI-tells rules (MIT)','https://github.com/coreyhaines31/marketingskills']]},
+{id:'performance',n:'A07',name:'Performance',tag:'Weekly report that names a decision',
+ h:'A weekly report that ends in <em class="s grad">a decision</em>, and checks last week\'s.',
+ lead:'The Performance agent reads the funnel export, your targets and last week\'s report. Code calculates every number; the AI only writes the story. It checks whether last week\'s decision happened, compares results with targets, and sends one action to the right people.',
+ int:['HubSpot / Salesforce','GA4','LinkedIn & Google Ads','Excel','Teams','Outlook'],
+ slots:[{k:'crm',label:'Funnel export',kind:'File',hint:'CSV: week, channel, spend, leads, MQLs, SQLs, meetings, pipeline'},{k:'targets',label:'Targets',kind:'File',hint:'Cost per meeting, SQLs, pipeline'},{k:'last',label:'Last week\'s report',kind:'File',hint:'The action agreed and who reads it'},{k:'ads',label:'Ad platform exports',kind:'Folder',hint:'Raw exports (read by the full agent)'}],
+ roles:{Data:/operations/i,Review:/vp|head|director/i,Action:/operations/i},fallback:'Marketing ops',
+ arch:[['Trigger','Every Monday 8am'],['Reads','CRM, GA4, ad platforms, targets'],['Thinks','Code calculates; Claude explains'],['Acts','Teams digest, Excel tracker, action owner'],['Human gate','Numbers checked before leadership sees them'],['Learns','Which insights lead to decisions']],
+ src:[['CXL: marketing insight and reporting agent','https://cxl.com/institute/live-course/ai-marketing-reporting-agent/'],['Blck Alpaca: reporting agent with deterministic metrics','https://blckalpaca.at/en/knowledge-base/ai-agents/marketing-automation-ai-agents/campaign-reporting-agent'],['n8n: weekly marketing report with Claude','https://n8n.io/workflows/6420-automate-weekly-marketing-reports-with-gomarble-mcp-claude-ai-and-gmail/']]}
+];
+
+/* integration tiles: monogram + brand colour (no third-party logo files) */
+const LOGO={'Outlook':['O','#0f6cbd'],'Teams':['T','#5b5fc7'],'SharePoint':['S','#036c70'],'SharePoint / Drive':['S','#036c70'],'Excel':['X','#107c41'],'HubSpot / CRM':['H','#ff7a59'],'HubSpot':['H','#ff7a59'],'HubSpot / Marketo':['H','#ff7a59'],'HubSpot / Salesforce':['SF','#00a1e0'],'Calendar':['31','#1a73e8'],'PowerPoint / Slides':['P','#c43e1c'],'Brand template':['Aa','#3a3d4a'],'Zoom / Teams Webinars':['Z','#2d8cff'],'Teams / Gong recordings':['G','#8039df'],'Website CMS':['W','#21759b'],'LinkedIn':['in','#0a66c2'],'Word / Google Docs':['W','#185abd'],'Notion':['N','#2f2f2f'],'GA4':['GA','#e37400'],'LinkedIn & Google Ads':['Ads','#34a853'],'Claude':['✳','#d97757']};
+const intsHTML=a=>`<div class="ints"><span class="lbl">Plugs into</span>${[...a.int,'Claude'].map(x=>{const L=LOGO[x]||[x[0],'#3a3d4a'];return `<div class="lg" title="${esc(x)}"><i style="background:${L[1]}">${L[0]}</i><span>${esc(x.split(' / ')[0])}</span></div>`}).join('')}</div>`;
+
+/* ===== shared engine ===== */
+function ownerFor(a,type,people){const m=memFor(a.id).owner[type];if(m)return {name:m,learned:true};const re=a.roles[type];const p=re&&people.find(p=>re.test(p.role));return {name:p?p.name:a.fallback,learned:false}}
+function plan(a,anchor,tasks,people){return tasks.map(t=>{let due=addDays(anchor,t[2]);const late=due<TODAY;if(late)due=TODAY;const o=ownerFor(a,t[1],people);return {task:t[0],type:t[1],due,gate:!!t[3],owner:o.name,learned:o.learned,late,status:'To do'}})}
+
+/* ===== Bids rules ===== */
+const CATS=[['Security','iso|security|encrypt|data|gdpr|soc|penetration|access'],['Pricing','price|pricing|cost|payment|fee|commercial|rate'],['Legal','terms|conditions|liabil|contract|exception|indemn|insurance'],['Delivery','implement|methodolog|timeline|phase|governance|migration|plan|team|lead'],['Support','support|service level|sla|response time|maintenance'],['Experience','reference|case|similar|experience|years'],['Submission','submit|portal|deadline|format|page|q&a|clarification|questions']];
+const CATRE=new RegExp(CATS.map(c=>c[1]).join('|'));
+const REQ_RE=/\b(shall|must|required|should|please describe|describe|provide|will be held|no later than)\b/;
+function classify(s,mem){const low=s.toLowerCase();for(const r of ((mem&&mem.rules)||[])){if(low.includes(r.w))return r.cat}for(const [c,re] of CATS){if(new RegExp(re).test(low))return c}return 'General'}
+const priority=s=>/\b(shall|must|required|no later than)\b/.test(s.toLowerCase())?'Must':'Should';
+function bidReqs(text,mem){return String(text).split(/\n+/).map(s=>s.trim()).filter(s=>s.length>12&&REQ_RE.test(s.toLowerCase())).map(s=>({id:(s.match(/^\s*(\d+(\.\d+)*)/)||[])[1]||'-',s:s.replace(/^\s*[\d.]+\s*/,''),cat:classify(s,mem),pr:priority(s)}))}
+const near=(text,m,re,span)=>{const i=text.indexOf(m);return re.test(text.slice(Math.max(0,i-span),i))};
+
+/* ===== agent logic ===== */
+const LOGIC={
+bids(a,ctx){const mem=memFor(a.id);const people=findPeople(ctx.emails);
+ const lib=[];[...(ctx.library||[]),...(ctx.master||[])].forEach(f=>{if(f.bin)return;String(f.text).replace(/Q:\s*(.+)\n\s*A:\s*(.+)/g,(m,q,ans)=>{lib.push({q,ans,file:f.name})})});
+ const cur=allText(ctx.current);const reqs=bidReqs(cur,mem);
+ reqs.forEach(r=>{let best=null,sc=0;lib.forEach(l=>{const j=jac(r.s,l.q);if(j>sc){sc=j;best=l}});r.reuse=sc>=.2?best:null;r.score=sc;const o=ownerFor(a,r.cat,people);r.owner=o.name;r.learned=o.learned;r.status=r.reuse?'Reuse + tailor':(['Security','Pricing','Legal'].includes(r.cat)?'Needs SME':'Write new')});
+ const dates=parseDates(cur);const subm=dates.find(d=>near(cur,d.m,/submit|no later/i,120))||dates[0];
+ const D=subm?subm.d:addDays(TODAY,30);const qdl=dates.find(d=>near(cur,d.m,/questions/i,60));
+ const win=field(allText(ctx.master),'Win themes');
+ const groups={};reqs.forEach(r=>{(groups[r.cat]=groups[r.cat]||[]).push(r.id)});
+ const T=[['Bid / no-bid decision','Decision',-24,1],['Kick off in Teams with section owners','Review',-23],...(qdl?[['Send clarification questions','Submission',Math.round((qdl.d-D)/864e5)]]:[]),
+  ...Object.entries(groups).filter(([c])=>c!=='Submission').map(([c,ids])=>[`Draft ${c.toLowerCase()} answers (${ids.join(', ')})`,c,c==='Pricing'?-12:c==='Legal'?-11:-10,c==='Pricing'||c==='Legal']),
+  ['Compile first full draft','Review',-7],['Red-team review','Review',-5,1],['Final sign-off','Decision',-2,1],['Submit via the portal','Submission',-1]];
+ const P=plan(a,D,T,people).sort((x,y)=>x.due-y.due);const reuse=reqs.filter(r=>r.reuse).length;const ex=reqs.find(r=>r.reuse);
+ const owners=[...new Set(reqs.map(r=>r.owner))];const pr=ownerFor(a,'Pricing',people).name;const taught=mem.rules.length+Object.keys(mem.owner).length;
+ return {people,plan:P,anchor:D,anchorLabel:'Submission deadline',
+  log:[`Read <b>${(ctx.emails||[]).length}</b> bid emails → found <i>${people.length} people</i> and their roles`,`Indexed <b>${(ctx.library||[]).length+(ctx.master||[]).length}</b> past files → <i>${lib.length} reusable answers</i>${(ctx.library||[]).some(f=>f.bin)?' (PDFs listed by name)':''}`,`Split the current RFQ → <i>${reqs.length} requirements</i>, ${reqs.filter(r=>r.pr==='Must').length} must-haves`,`Matched <i>${reuse}</i> requirements to answers used before`,`Deadline found: <b>${fmtD(D)}</b> → plan runs back from it`,`Assigned owners from the email threads${taught?` and <b>${taught} rule${taught===1?'':'s'} you taught it</b>`:''}`,`Drafted the Teams kickoff and Outlook notes`],
+  stats:[[reqs.length,'requirements'],[reqs.filter(r=>r.pr==='Must').length,'must-haves'],[pctf(reuse,reqs.length)+'%','reusable from past bids'],[owners.length,'section owners'],[Math.max(0,Math.round((D-TODAY)/864e5)),'days to deadline']],
+  overview:`${win?`<h4>Win themes, from your most-referenced proposal</h4><p>${esc(win)}</p>`:''}
+  <h4>Compliance matrix <span class="hint">· change a Type to teach the agent</span></h4>
+  <div class="tblw"><table class="tbl"><tr><th>Ref</th><th>Requirement</th><th>Type</th><th>Priority</th><th>Owner</th><th>Reuse from</th><th>Status</th></tr>${reqs.map((r,i)=>`<tr><td>${esc(r.id)}</td><td>${esc(r.s)}</td><td><select data-cat="${i}" aria-label="Type for ${esc(r.id)}">${[...CATS.map(c=>c[0]),'General'].map(c=>`<option${c===r.cat?' selected':''}>${c}</option>`).join('')}</select></td><td><span class="pill ${r.pr==='Must'?'m':'s'}">${r.pr}</span></td><td>${r.learned?`<span class="learned" title="Learned from your correction">${esc(r.owner)}</span>`:esc(r.owner)}</td><td>${r.reuse?`<span class="small">${esc(r.reuse.file)}</span><br><span class="pill g">match ${Math.round(r.score*100)}%</span>`:'<span class="small">-</span>'}</td><td><span class="pill ${r.status==='Needs SME'?'s':r.status==='Write new'?'m':'ok'}">${r.status}</span></td></tr>`).join('')}</table></div>
+  ${ex?`<h4>Example reuse</h4><p><b>${esc(ex.id)}</b> starts from this answer in <i>${esc(ex.reuse.file)}</i>: "${esc(ex.reuse.ans)}" The section owner tailors it for this buyer.</p>`:''}`,
+  bind(rerun){document.querySelectorAll('[data-cat]').forEach(sel=>sel.onchange=()=>{const r=reqs[+sel.dataset.cat];const cand=toks(r.s).filter(x=>!CATRE.test(x));const w=(cand.length?cand:toks(r.s)).sort((x,y)=>y.length-x.length)[0];if(!w)return;mem.rules=mem.rules.filter(x=>x.w!==w);mem.rules.unshift({w,cat:sel.value,from:r.id});mem.edits++;saveMem();toast(`Learned: requirements mentioning "${w}" are ${sel.value}. Re-running…`);rerun()})},
+  msgs:[{app:'t',title:'Teams · #bid-northwind-rfq',body:`Kickoff: Northwind RFQ, due ${fmtD(D)}.\n${Object.entries(groups).filter(([c])=>c!=='Submission').map(([c,ids])=>`<span class="at">@${esc(ownerFor(a,c,people).name)}</span> ${c} (${ids.join(', ')}), draft by ${fmtD((P.find(p=>p.type===c)||{}).due||D)}`).join('\n')}\n${pctf(reuse,reqs.length)}% of answers have a past answer to start from; links are in the master plan.`},
+  {app:'o',title:'Outlook · to '+pr,gate:1,body:`Subject: Northwind RFQ: pricing sign-off by ${fmtD(addDays(D,-12))}\n\nHi ${first(pr)},\n\nThe RFQ asks for a fixed price with milestone payments (3.1). The Fernway answer is linked as a starting point. Can you confirm the model by ${fmtD(addDays(D,-12))}? Nothing goes to the buyer without your sign-off.`},
+  {app:'o',title:'Outlook · reminder template',body:`Subject: 3 days left on your Northwind section\n\nYour sections: [filled per owner]. Open items: [filled from the plan]. Reply "done" and the master plan updates.`}],
+  auto:[[addDays(D,-24),'Ask the account owner for a bid / no-bid decision',1],[addDays(D,-23),'Create the Teams channel, post the kickoff, share the master plan'],[addDays(D,-14),'Daily 5pm digest to the bid manager: open items by owner'],[addDays(D,-10),'Nudge owners with open sections in Teams'],[addDays(D,-7),'Compile the draft and send for red-team review',1],[addDays(D,-2),'Request final sign-off',1],[addDays(D,1),'Log the result and ask what won or lost → updates the answer library']]}},
+
+slides(a,ctx){const people=findPeople([...(ctx.brief||[]),...(ctx.people||[])]);const b=allText(ctx.brief);
+ const topic=field(b,'Topic')||'your topic',aud=field(b,'Audience')||'Business lead',mtg=(field(b,'Meeting')||'sales').toLowerCase(),goal=field(b,'Goal')||'Agree a next step';
+ const due=(parseDates(b)[0]||{}).d||addDays(TODAY,10);
+ const angleMap={cfo:'risk and payback',cio:'architecture and timeline',ciso:'risk and control'};const ang=angleMap[aud.toLowerCase()]||'outcomes and time to value';
+ const proofs=(ctx.proof||[]).filter(f=>!f.bin).map(f=>({file:f.name,text:field(f.text,'Proof')||f.text.split('\n')[0],tags:field(f.text,'Tags')}));
+ const pf=pickProof(topic+' '+aud,proofs);
+ const lib=[];(ctx.decks||[]).forEach(f=>{if(f.bin)return;String(f.text).replace(/Slide\s*(\d+)\s*:\s*(.+)/gi,(m,n,t)=>lib.push({file:f.name,n,t}))});
+ const arc=/partner/.test(mtg)?[['Shared customer',`Our joint customers are asking about ${topic.toLowerCase()}`],['Joint value','Together we remove the blocker neither of us can remove alone'],['Who does what','Clear split: platform, delivery, go-to-market'],['Proof',''],['Joint pipeline','Accounts we can open together this quarter'],['Ask','Three commitments to start next month']]
+  :/update|exec|board/.test(mtg)?[['Headline',`${topic}: on track, with one decision needed`],['Numbers','The metrics that moved, and why they moved'],['Working','What we should double down on'],['Not working','What we stop, and the fix we propose'],['Proof',''],['Decision','The one approval we need today']]
+  :[['Their world',`Your peers are moving on ${topic.toLowerCase()} this year`],['The stakes',`For a ${aud}, the real question is ${ang}`],['Why it stalls','Point fixes stall because nobody owns the whole problem'],['The new way','Treat it as one programme, not five projects'],['How','Three phases, each with a clear exit test'],['Proof',''],['For you',`What the first 90 days look like for a ${aud}`],['Next step',goal]];
+ const slides=arc.map(([k,h])=>{if(k==='Proof')return {k,h:pf?pf.text:'[Add a proof point]',src:pf?pf.file:'',kind:'proof'};let best=null,sc=0;lib.forEach(l=>{const j=jac(h,l.t);if(j>sc){sc=j;best=l}});return sc>=.3?{k,h:best.t,src:`${best.file}, slide ${best.n}`,kind:'reuse'}:{k,h,src:'',kind:'new'}});
+ const P=plan(a,due,[['Agree the outline and story','Outline',-8,1],['Approve the proof point','Proof',-7,1],['Design in the brand template','Design',-6],['Brand check','Brand',-3,1],['Dry run with the presenter','Final',-1]],people);
+ const reused=slides.filter(s=>s.kind==='reuse').length;const des=ownerFor(a,'Design',people).name,ae=ownerFor(a,'Outline',people).name;
+ return {people,plan:P,anchor:due,anchorLabel:'Deck due',
+  log:[`Read the brief → <i>${esc(aud)}</i>, ${esc(mtg)}, due <b>${fmtD(due)}</b>`,`Indexed <b>${lib.length}</b> slides from ${(ctx.decks||[]).length} past decks${(ctx.decks||[]).some(f=>f.bin)?' (PPTX listed by name)':''}`,`Matched <i>${reused}</i> slides to ones you already have`,`Picked the proof: <i>${pf?esc(pf.file):'none found'}</i>`,`Found <i>${people.length} people</i> in the brief and thread → presenter, designer, brand`,`Built the review plan back from the due date`],
+  stats:[[slides.length,'slides'],[reused,'reused from past decks'],[pf?1:0,'proof point attached'],[people.length,'people in the loop']],
+  overview:`<p>Story chosen for a <b>${esc(aud)}</b>: lead with <b>${ang}</b>. Every headline states the point, so the deck reads correctly even if nobody speaks.</p><div class="slides">${slides.map((s,i)=>`<div class="slide"><div><span class="k">${String(i+1).padStart(2,'0')} · ${esc(s.k).toUpperCase()}</span><h5>${esc(s.h)}</h5></div><span class="pv" title="${esc(s.src)}">${s.kind==='reuse'?'↺ '+esc(s.src):s.kind==='proof'?'★ '+esc(s.src):'+ new slide'}</span></div>`).join('')}</div><p class="small">↺ reused from your decks · ★ from your proof library · + written new</p>`,
+  msgs:[{app:'t',title:'Teams · to '+des,body:`<span class="at">@${esc(des)}</span> the outline for the ${esc(aud)} deck is in the master plan. ${reused} slides come from existing decks, so design time goes on the new ones. Brand check is booked for ${fmtD(addDays(due,-3))}.`},{app:'o',title:'Outlook · to '+ae,gate:1,body:`Subject: ${topic}: outline for your OK\n\nHi ${first(ae)},\n\nHere is the story for the ${aud} meeting, with the proof from ${pf?pf.file:'[library]'}. Reply OK or edit the headlines; design starts once you agree.`}],
+  auto:[[addDays(due,-8),'Send the outline to the presenter for OK',1],[addDays(due,-6),'Hand to design with reused slides pre-filled'],[addDays(due,-3),'Book the brand check',1],[addDays(due,-1),'Dry-run reminder'],[addDays(due,2),'Ask the presenter which slides landed → library ranking']]}},
+
+webinars(a,ctx){const people=findPeople(ctx.people);const b=allText(ctx.brief);
+ const topic=field(b,'Topic')||'your topic',aud=field(b,'Audience')||'your audience',offer=field(b,'Offer')||'a follow-up call',tgt=num(field(b,'Target meetings'))||6;const D=(parseDates(b)[0]||{}).d||addDays(TODAY,28);
+ const rep=(ctx.past||[]).filter(f=>!f.bin).map(f=>({r:num(field(f.text,'Registrations')),at:num(field(f.text,'Attended')),m:num(field(f.text,'Meetings')),ch:field(f.text,'Best channel'),f:f.name})).filter(x=>x.r>0);
+ const R=rep.reduce((s,x)=>s+x.r,0),AT=rep.reduce((s,x)=>s+x.at,0),M=rep.reduce((s,x)=>s+x.m,0);
+ const attRate=R?AT/R:.35,mPerAtt=AT?M/AT:.06;const needAtt=Math.ceil(tgt/mPerAtt),needReg=Math.ceil(needAtt/attRate);
+ const bestCh=rep.length?[...rep].sort((x,y)=>(y.m/y.at)-(x.m/x.at))[0]:null;
+ const regs=csv(allText(ctx.regs));regs.forEach(r=>r.tier=tier(r));
+ const call=regs.filter(r=>r.tier==='Call personally');const ae=ownerFor(a,'Sales',people).name;
+ const short=topic.replace(/^getting /i,'').toLowerCase();
+ const titles=[`How ${aud} get ${short} without slowing down`,`Why ${topic.toLowerCase()} stalls, and the fix that works`,`${aud}: ${topic.toLowerCase()} in three steps`];
+ const P=plan(a,D,WEB_TASKS,people);
+ return {people,plan:P,anchor:D,anchorLabel:'Webinar date',
+  log:[`Read the brief → <i>${esc(topic)}</i> on <b>${fmtD(D)}</b>, target ${tgt} meetings`,`Read <b>${rep.length}</b> past reports → attendance <i>${Math.round(attRate*100)}%</i>, ${(mPerAtt*100).toFixed(1)} meetings per 100 attendees`,`Set the target: <b>${needReg} registrations</b> → about ${needAtt} attendees → ${tgt} meetings`,`Read speaker threads → <i>${people.length} people</i> with roles`,`Tiered <b>${regs.length}</b> registrants → <i>${call.length} for a personal call</i>`,`Built the countdown and drafted the invites`],
+  stats:[[needReg,'registrations needed'],[Math.round(attRate*100)+'%','your attendance rate'],[regs.length,'registered so far'],[call.length,'for a personal call']],
+  overview:`<h4>Title options</h4>${titles.map(t=>`<p>→ ${esc(t.charAt(0).toUpperCase()+t.slice(1))}</p>`).join('')}
+  <h4>Target, from your own history</h4><p>To book <b>${tgt}</b> meetings you need about <b>${needReg}</b> registrations: ${Math.round(attRate*100)}% of registrants attend and you get ${(mPerAtt*100).toFixed(1)} meetings per 100 attendees, across ${rep.length} past sessions. ${bestCh?`Your best channel for meetings was <b>${esc(bestCh.ch)}</b> (${esc(bestCh.f)}), so it gets the first push.`:''}</p>
+  <h4>Registrants</h4><div class="tblw"><table class="tbl"><tr><th>Name</th><th>Title</th><th>Company</th><th>Action</th><th>Owner</th></tr>${regs.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.title)}</td><td>${esc(r.company)}</td><td><span class="pill ${r.tier==='Call personally'?'m':r.tier==='Priority'?'s':'ok'}">${r.tier}</span></td><td>${r.tier==='Standard'?'Automated email':esc(ae)}</td></tr>`).join('')}</table></div>`,
+  msgs:[{app:'t',title:'Teams · to '+ae,body:`<span class="at">@${esc(ae)}</span> ${call.length} target-account leaders registered for "${esc(titles[0])}": ${call.map(r=>esc(r.name+' ('+r.company+')')).join(', ')}. A personal note from you before ${fmtD(addDays(D,-1))} usually lifts attendance.`},{app:'o',title:'Outlook · invite to your list',gate:1,body:`Subject: ${titles[1]}\n\n${aud} keep telling us the same thing: ${topic.toLowerCase()} is where projects stall. On ${fmtD(D)} we will walk through the three steps that fix it, with ${(people.find(p=>/partner|architect/i.test(p.role))||{}).name||'a partner expert'}. At the end: ${offer.charAt(0).toLowerCase()+offer.slice(1)}.`}],
+  auto:[[addDays(D,-21),'Send the announcement email; post speaker copy'],[addDays(D,-14),'Weekly: registrations vs target, posted in Teams'],[addDays(D,-1),'Send reminders: day before, 1 hour, 5 minutes'],[addDays(D,1),'Route hot leads to sales within 24 hours',1],[addDays(D,7),'Compare results with history → updates targets']]}},
+
+events(a,ctx){const b=allText(ctx.brief);const acc=csv(allText(ctx.accounts));
+ const people=findPeople([...(ctx.brief||[]),...(ctx.suppliers||[])]);acc.forEach(r=>{if(r.owner&&!people.find(p=>p.name===r.owner))people.push({name:r.owner,role:'Sales account owner',email:'',src:'Target accounts'})});
+ const fmt=field(b,'Format')||'Event',city=field(b,'City'),D=(parseDates(b)[0]||{}).d||addDays(TODAY,56),hc=num(field(b,'Guests'))||12,bd=num(field(b,'Budget'))||0;
+ const past=(ctx.past||[]).filter(f=>!f.bin).map(f=>({c:num(field(f.text,'Cost')),g:num(field(f.text,'Guests')),m:num(field(f.text,'Meetings'))})).filter(x=>x.c>0);
+ const cpm=past.length?Math.round(past.reduce((s,x)=>s+x.c,0)/Math.max(1,past.reduce((s,x)=>s+x.m,0))):0;
+ const quotes=(ctx.suppliers||[]).filter(f=>!f.bin).map(f=>({f:f.name,amt:readQuote(f.text),from:((f.text.match(/^--\s*([^,\n]+)/m)||[])[1]||(f.text.match(/^From:\s*([^<\n]+)/im)||[])[1]||'supplier').trim()})).filter(q=>!isNaN(q.amt));
+ const qt=quotes.reduce((s,q)=>s+q.amt,0);const rest=bd-qt;
+ const venue=quotes.find(q=>/venue|dining|hall/i.test(q.f)),av=quotes.find(q=>/\bav\b/i.test(q.f));
+ const split=[['Venue and dining',venue?venue.amt:Math.round(bd*.55)],['AV',av?av.amt:Math.round(bd*.08)],['Gifts',Math.round(bd*.1)],['Travel',Math.round(bd*.08)]];const used=split.reduce((s,x)=>s+x[1],0);split.push(['Contingency',bd-used]);
+ const byOwner={};acc.forEach(r=>{(byOwner[r.owner]=byOwner[r.owner]||[]).push(r)});
+ const P=plan(a,D,[['Confirm target list with sales owners','Invites',-56,1],['Accept venue quote','Venue',-49,1],['Confirm AV','Ops',-42],['Personal invites from sales owners','Invites',-35],['Second touch; dietary and access needs','Invites',-21],['Run of show and seating plan','Ops',-7],['Final numbers to venue','Venue',-2],['Follow-up within 48 hours','Invites',2],['Report: meetings and cost per meeting','Report',14]],people);
+ const needMeet=cpm?Math.ceil(bd/cpm):0;
+ return {people,plan:P,anchor:D,anchorLabel:'Event date',
+  log:[`Read the brief → <i>${esc(fmt)}</i>${city?' in '+esc(city):''}, ${hc} guests, budget ${bd.toLocaleString()}, on <b>${fmtD(D)}</b>`,`Read <b>${past.length}</b> past recaps → benchmark <i>${cpm.toLocaleString()} per meeting</i>`,`Read <b>${quotes.length}</b> supplier quotes → ${qt.toLocaleString()} quoted, ${rest.toLocaleString()} left`,`Read <b>${acc.length}</b> target accounts → <i>${Object.keys(byOwner).length} sales owners</i>, each with an invite list`,`Built the countdown and drafted supplier and owner messages`],
+  stats:[[bd?Math.round(bd/hc).toLocaleString():'-','budget per guest'],[qt.toLocaleString(),'quoted so far'],[rest.toLocaleString(),rest>=0?'left in budget':'over budget'],[needMeet||'-','meetings to beat your average']],
+  overview:`<h4>Budget against quotes</h4>${split.map(s=>`<div class="bar" data-amt="${s[1]}"><span>${s[0]}${(s[0]==='Venue and dining'&&venue)||(s[0]==='AV'&&av)?' ✓ quoted':''}</span><i style="width:${bd?Math.round(s[1]/bd*100):0}%"></i><span>${s[1].toLocaleString()}</span></div>`).join('')}
+  <p>${cpm?`Your past events averaged <b>${cpm.toLocaleString()}</b> per meeting. To beat that, this one needs <b>${needMeet}</b> meetings from ${hc} guests.`:''}</p>
+  <h4>Invite lists by sales owner</h4><div class="tblw"><table class="tbl"><tr><th>Owner</th><th>Accounts</th><th>Tier 1</th></tr>${Object.entries(byOwner).map(([o,rs])=>`<tr><td>${esc(o)}</td><td>${rs.map(r=>esc(r.account)).join(', ')}</td><td>${rs.filter(r=>r.tier==='1').length}</td></tr>`).join('')}</table></div>`,
+  msgs:[...Object.entries(byOwner).slice(0,2).map(([o,rs])=>({app:'t',title:'Teams · to '+o,body:`<span class="at">@${esc(o)}</span> your invite list for the ${esc(fmt.toLowerCase())} on ${fmtD(D)}: ${rs.map(r=>esc(r.account)).join(', ')}. Personal invites go out by ${fmtD(addDays(D,-35))}; the draft invite is in the master plan.`})),
+  ...(venue?[{app:'o',title:'Outlook · to '+venue.from,gate:1,body:`Subject: ${fmt} on ${fmtD(D)}: accepting your quote\n\nHi ${first(venue.from)},\n\nThanks for the quote of ${venue.amt.toLocaleString()}. Please hold the date for ${hc} guests. Final numbers will reach you by ${fmtD(addDays(D,-2))}. Could you confirm the cancellation terms?`}]:[])],
+  auto:[[addDays(D,-49),'Send acceptance to the venue after your OK',1],[addDays(D,-35),'Nudge owners whose invites are not sent'],[addDays(D,-14),'Weekly RSVP count vs target in Teams'],[addDays(D,-2),'Send final numbers to the venue'],[addDays(D,14),'Report cost per meeting → updates the benchmark']]}},
+
+stories(a,ctx){const people=findPeople([...(ctx.approvals||[]),...(ctx.crm||[])]);const t=allText(ctx.transcript);const crm=allText(ctx.crm);
+ const ex=extractStory(t);const {lines,quotes,nums}=ex;
+ const before=lines.find(l=>/before|used to|struggl|nobody|manual/i.test(l))||'[NEEDS SOURCE]';const after=lines.find(l=>/now|faster|stopped|reduced|for the first time/i.test(l)&&!/["“]/.test(l))||'[NEEDS SOURCE]';const next=lines.find(l=>/^next|want to/i.test(l))||'';
+ const heads=allText(ctx.template).split(/\n/).map(s=>s.trim()).filter(Boolean);const H=heads.length?heads:['Headline','Challenge','What we did','Results'];
+ const cust=field(crm,'Customer')||'the customer';const fill={headline:after,snapshot:[cust,field(crm,'Industry'),field(crm,'Offer')].filter(Boolean).join(' · '),challenge:before,'why us':quotes[0]?'“'+quotes[0]+'”':'[NEEDS SOURCE]','what we did':lines.find(l=>/phase|migrat|implement/i.test(l))||'[ask delivery]',results:after+(quotes[1]?' “'+quotes[1]+'”':''),'what is next':next};
+ const D=addDays(TODAY,21);const cu=ownerFor(a,'Customer',people).name,cm=ownerFor(a,'Comms',people).name,ae=ownerFor(a,'Draft',people).name;
+ const P=plan(a,D,[['Draft from the source table','Draft',-18],['Customer checks quotes and numbers','Customer',-12,1],['Customer comms approves logo and quotes','Comms',-7,1],['Design and publish','Publish',-1],['Give sales the one-line story','Draft',0]],people);
+ return {people,plan:P,anchor:D,anchorLabel:'Target publish date',
+  log:[`Read the transcript → <i>${quotes.length} quotes</i>, <i>${nums.length} claims with numbers</i>`,`Read deal notes → <i>${esc(cust)}</i>`,`Read the approval thread → <i>${people.length} people</i>, including who must approve`,`Used your best case study's structure → <b>${H.length} sections</b>`,`Set every quote and number to "customer to confirm"`],
+  stats:[[quotes.length,'quotes found'],[nums.length,'numbers to confirm'],[H.length,'sections'],[[cu,cm].filter(x=>x!==a.fallback).length,'customer approvers']],
+  overview:`<h4>Source table <span class="hint">· nothing publishes until confirmed</span></h4><div class="tblw"><table class="tbl"><tr><th>Type</th><th>Text</th><th>Confirm with</th><th>Status</th></tr>${quotes.map(q=>`<tr><td>Quote</td><td>“${esc(q)}”</td><td>${esc(cm)}</td><td><span class="pill s">Awaiting approval</span></td></tr>`).join('')}${nums.map(n=>`<tr><td>Number</td><td>${esc(n)}</td><td>${esc(cu)}</td><td><span class="pill m">Confirm figure</span></td></tr>`).join('')}</table></div>
+  <h4>Draft in your proven structure</h4>${H.map(h=>`<p><b>${esc(h)}:</b> ${esc(fill[h.toLowerCase()]||'[to write]')}</p>`).join('')}`,
+  msgs:[{app:'o',title:'Outlook · to '+cu,gate:1,body:`Subject: Your case study: please check ${quotes.length} quotes and ${nums.length} figures\n\nHi ${first(cu)},\n\nThanks again for the interview. Before anything goes further, could you confirm the quotes and figures in the attached table? ${cm!==a.fallback?first(cm)+' then approves':'Your comms team then approves'} the logo. Nothing is published without both.`},{app:'t',title:'Teams · to '+ae,body:`<span class="at">@${esc(ae)}</span> the ${esc(cust)} story is drafted. One-liner for your calls once approved: "${esc(after)}"`}],
+  auto:[[addDays(D,-12),'Send the source table to the customer',1],[addDays(D,-9),'Polite reminder if there is no reply'],[addDays(D,-7),'Request logo approval from customer comms',1],[addDays(D,-1),'Publish and share with sales'],[addDays(D,30),'Check how often sales used it → ranks stories']]}},
+
+content(a,ctx){const mem=memFor(a.id);const g=allText(ctx.guide);const people=findPeople(ctx.guide);
+ const avoid=(field(g,'Avoid')||'').split(/,\s*/).map(s=>s.trim().toLowerCase()).filter(Boolean);
+ const L=lists(mem,avoid);const t=allText(ctx.draft);const chk=checkDraft(t,L);
+ const top=(ctx.top||[]).filter(f=>!f.bin).map(f=>f.text.replace(/^Engagement:.*\n/i,'').trim());const avgW=top.length?Math.round(top.reduce((s,x)=>s+x.split(/\s+/).length,0)/top.length):0;
+ const kinds=top.map(x=>/^(why|how|what)\b/i.test(x)?'question':/\b(not|stopped|don't|do not)\b/i.test(x.split(/[.!?]/)[0])?'contrarian':'statement');
+ const fav=['contrarian','question','statement'].sort((x,y)=>kinds.filter(k=>k===y).length-kinds.filter(k=>k===x).length)[0];
+ const src=allText(ctx.source).split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const hook=s=>fav==='question'?`Why does this keep happening? ${s}`:fav==='contrarian'&&!/\bnot\b/i.test(s)?`Most teams get this backwards. ${s}`:s;
+ const assets=src.slice(0,5).map((s,i)=>({fmt:['LinkedIn post','Email to list','Sales one-liner','Blog section','Carousel slide'][i],hook:hook(s)}));
+ const D=addDays(TODAY,7);const br=ownerFor(a,'Brand',people).name;
+ const P=plan(a,D,[['Fix flagged lines in the draft','Write',-6],['Brand approval for the week','Brand',-5,1],...assets.map((x,i)=>[`Publish: ${x.fmt}`,'Publish',i-4])],people);
+ return {people,plan:P,anchor:D,anchorLabel:'Week of content ends',
+  log:[`Read the voice guide → <i>${avoid.length} banned words</i>, ${people.length} approvers`,`Read <b>${top.length}</b> top posts → hooks that work: <i>${fav}</i>, about ${avgW} words`,`Checked the draft → <i>${chk.total} flags</i>${mem.allow.length?`, ignoring ${mem.allow.length} word${mem.allow.length===1?'':'s'} you allowed`:''}`,`Turned the source into <b>${assets.length}</b> assets and scheduled them`],
+  stats:[[chk.score,'draft quality score'],[chk.hype,'hype or banned words'],[chk.tell,'AI tells'],[chk.vague,'vague claims'],[assets.length,'assets from one source']],
+  overview:`<h4>Draft, marked up <span class="hint">· click a highlighted word to allow it for your brand</span></h4><div class="prose" id="cdraft">${chk.html}</div>
+  <p class="small">Your top posts average ${avgW} words; this draft has ${t.split(/\s+/).filter(Boolean).length}. Fix: open with the reader's problem, swap each flagged word for what the product actually does, and back every claim with a number or a named source.</p>
+  <h4>One source, a week of assets <span class="hint">· hook style copied from your top posts: ${fav}</span></h4><div class="tblw"><table class="tbl"><tr><th>Format</th><th>Opening line</th></tr>${assets.map(x=>`<tr><td>${x.fmt}</td><td>${esc(x.hook)}</td></tr>`).join('')}</table></div>`,
+  bind(rerun){document.querySelectorAll('#cdraft .hl').forEach(s=>s.onclick=()=>{const w=s.dataset.w;if(!mem.allow.includes(w)){mem.allow.push(w);mem.edits++;saveMem();toast(`Learned: "${w}" is fine for your brand. Re-running…`);rerun()}})},
+  msgs:[{app:'t',title:'Teams · to '+br,body:`<span class="at">@${esc(br)}</span> ${assets.length} assets for next week are ready for approval. The draft scored ${chk.score}/100 before fixes; flagged lines are highlighted.`}],
+  auto:[[addDays(D,-5),'Send the week to brand for approval',1],...assets.map((x,i)=>[addDays(D,i-4),`Publish: ${x.fmt}`]),[addDays(D,3),'Pull engagement → updates the hook style']]}},
+
+performance(a,ctx){const people=findPeople(ctx.last);const rows=csv(allText(ctx.crm));const tg=allText(ctx.targets);const last=allText(ctx.last);
+ const data=rows.map(r=>({w:r.week,c:r.channel,sp:+r.spend,ld:+r.leads,mq:+r.mqls,sq:+r.sqls,mt:+r.meetings,pp:+r.pipeline})).filter(d=>d.c&&!isNaN(d.sp));
+ if(!data.length)return {people,plan:[],anchor:TODAY,anchorLabel:'Next report',log:['No funnel CSV found. Use the sample format.'],stats:[],overview:'<p>Add a funnel CSV with this header: week,channel,spend,leads,mqls,sqls,meetings,pipeline</p>',msgs:[],auto:[]};
+ const weeks=[...new Set(data.map(d=>d.w))];const lw=weeks[weeks.length-1],pw=weeks[weeks.length-2];const Lw=data.filter(d=>d.w===lw),Pv=data.filter(d=>d.w===pw);
+ const sum=(A,k)=>A.reduce((s,x)=>s+x[k],0);const tot={sp:sum(Lw,'sp'),ld:sum(Lw,'ld'),mq:sum(Lw,'mq'),sq:sum(Lw,'sq'),mt:sum(Lw,'mt'),pp:sum(Lw,'pp')};
+ const ch=Lw.map(l=>{const p=Pv.find(x=>x.c===l.c);return {...l,cpm:l.mt?l.sp/l.mt:Infinity,roi:l.sp?l.pp/l.sp:0,dsp:p&&p.sp?(l.sp-p.sp)/p.sp:null}});
+ const best=[...ch].sort((x,y)=>x.cpm-y.cpm)[0],worst=[...ch].sort((x,y)=>y.cpm-x.cpm)[0];
+ const T={cpm:num(field(tg,'Cost per meeting target')),sq:num(field(tg,'SQLs per week target')),pp:num(field(tg,'Pipeline per week target'))};
+ const cpmAll=tot.mt?tot.sp/tot.mt:0;
+ const act=field(last,'Action');let actCheck='',actDone=null;const mm=act.match(/from (.+?) to (.+)$/i);
+ if(mm){const f=ch.find(x=>x.c.toLowerCase()===mm[1].trim().toLowerCase()),to=ch.find(x=>x.c.toLowerCase()===mm[2].trim().toLowerCase());if(f&&to&&f.dsp!=null&&to.dsp!=null){actDone=f.dsp<0&&to.dsp>0;actCheck=`<h4>Last week's decision</h4><p>"${esc(act)}" ${actDone?'<span class="pill ok">Done</span>':'<span class="pill m">Not done</span>'} ${esc(f.c)} spend went ${f.dsp>=0?'up':'down'} ${Math.abs(Math.round(f.dsp*100))}%; ${esc(to.c)} spend went ${to.dsp>=0?'up':'down'} ${Math.abs(Math.round(to.dsp*100))}%.</p>`}}
+ const stg=[['Leads → MQL',pctf(tot.mq,tot.ld)],['MQL → SQL',pctf(tot.sq,tot.mq)],['SQL → Meeting',pctf(tot.mt,tot.sq)]];const leak=[...stg].sort((x,y)=>x[1]-y[1])[0];
+ const status=(v,t,lowGood)=>isNaN(t)?'':((lowGood?v<=t:v>=t)?'<span class="pill ok">On target</span>':'<span class="pill m">Off target</span>');
+ const D=addDays(TODAY,((8-TODAY.getDay())%7)||7);
+ const P=plan(a,D,[['Pull exports and recalculate','Data',-1],['Check numbers before leadership sees them','Review',0,1],['Send the weekly digest','Data',0],['Own the action: '+(worst.c!==best.c?`move budget from ${worst.c} to ${best.c}`:'hold course'),'Action',1]],people);
+ const maxpp=Math.max(...ch.map(x=>x.pp),1);const leaders=people.filter(p=>/vp|director|head/i.test(p.role));
+ return {people,plan:P,anchor:D,anchorLabel:'Next report',
+  log:[`Read <b>${data.length}</b> rows across ${weeks.length} weeks and ${ch.length} channels`,`Read targets → ${[T.cpm,T.sq,T.pp].filter(x=>!isNaN(x)).length} targets`,`Calculated funnel, cost per meeting and pipeline return in code`,act?`Checked last week's decision → <i>${actDone===null?'could not verify':actDone?'done':'not done'}</i>`:`No previous decision found`,`Found <i>${people.length} people</i> in last week's report → recipients and action owner`,`Drafted the digest and one action`],
+  stats:[[tot.sq,'SQLs in '+lw],[tot.mt,'meetings'],[tot.pp.toLocaleString(),'pipeline'],[Math.round(cpmAll).toLocaleString(),'cost per meeting']],
+  overview:`<h4>Against target</h4><div class="tblw"><table class="tbl"><tr><th>Measure</th><th>${esc(lw)}</th><th>Target</th><th></th></tr><tr><td>Cost per meeting</td><td>${Math.round(cpmAll)}</td><td>${isNaN(T.cpm)?'-':T.cpm}</td><td>${status(cpmAll,T.cpm,1)}</td></tr><tr><td>SQLs</td><td>${tot.sq}</td><td>${isNaN(T.sq)?'-':T.sq}</td><td>${status(tot.sq,T.sq)}</td></tr><tr><td>Pipeline</td><td>${tot.pp.toLocaleString()}</td><td>${isNaN(T.pp)?'-':T.pp.toLocaleString()}</td><td>${status(tot.pp,T.pp)}</td></tr></table></div>
+  ${actCheck}<h4>Funnel</h4>${stg.map(s=>`<div class="bar"><span>${s[0]}</span><i style="width:${s[1]}%"></i><span>${s[1]}%</span></div>`).join('')}
+  <h4>Pipeline by channel</h4>${ch.map(x=>`<div class="bar"><span>${esc(x.c)}</span><i style="width:${Math.round(x.pp/maxpp*100)}%"></i><span>${x.pp.toLocaleString()} · ${x.roi.toFixed(1)}x spend</span></div>`).join('')}
+  <h4>Recommended action</h4><p>The biggest leak is <b>${leak[0]}</b> (${leak[1]}%). ${esc(best.c)} books meetings at ${Math.round(best.cpm)} each; ${esc(worst.c)} at ${worst.cpm===Infinity?'no meetings':Math.round(worst.cpm)}. Move part of the ${esc(worst.c)} budget to ${esc(best.c)} for two weeks and watch cost per meeting.</p>`,
+  msgs:[{app:'t',title:'Teams · weekly digest',gate:1,body:`${leaders.map(p=>`<span class="at">@${esc(p.name)}</span>`).join(' ')} ${esc(lw)}: ${tot.sq} SQLs, ${tot.mt} meetings, ${tot.pp.toLocaleString()} pipeline. Cost per meeting ${Math.round(cpmAll)} vs target ${isNaN(T.cpm)?'-':T.cpm}. ${actDone===false?"Last week's budget move did not happen. ":''}Proposed: move budget from ${esc(worst.c)} to ${esc(best.c)}.`}],
+  auto:[[addDays(D,-1),'Pull exports from the CRM and ad platforms'],[D,'Send the digest after the numbers are checked',1],[addDays(D,1),'Assign the action owner'],[addDays(D,7),'Check whether the action happened, and what it changed']]}}
+};
+
+/* shared pieces used by logic and tests */
+const WEB_TASKS=[['Lock topic, speakers and offer','Setup',-28,1],['Speaker prep call','Speakers',-21],['Announce: list email and speaker posts','Promotion',-21],['Personal invites to target accounts','Sales',-14],['Value email with one insight','Promotion',-7],['Reminders: day before, 1 hour, 5 minutes','Promotion',-1],['Run the session','Speakers',0],['Hot-lead calls within 24 hours','Followup',1,1],['Replay and content pack','Promotion',7]];
+const SENIOR=/\b(cio|cto|ciso|cdo|chief|vp|vice president|head|director)\b/i;
+const tier=r=>{const tgt=String(r.target).toLowerCase()==='yes',sen=SENIOR.test(r.title||'');return tgt&&sen?'Call personally':(sen||tgt)?'Priority':'Standard'};
+const readQuote=t=>num((String(t).match(/quote:\s*([\d,]+(?:\.\d+)?)/i)||[])[1]);
+function pickProof(q,proofs){const s=proofs.map(p=>({...p,sc:jac(q,p.text+' '+p.tags)})).sort((x,y)=>y.sc-x.sc);return s[0]&&s[0].sc>0?s[0]:s[0]}
+function extractStory(t){const lines=String(t).split(/\n+|(?<=[.!?]|[.!?]["”])\s+(?=[A-Z"“])/).map(s=>s.trim()).filter(Boolean);const quotes=[...String(t).matchAll(/["“]([^"”]{12,})["”]/g)].map(m=>m[1]);const nums=lines.filter(l=>/\d|\b(two|three|four|five|six|seven|eight|nine|ten|twice|half|double)\b/i.test(l)&&!/["“]/.test(l));return {lines,quotes,nums}}
+function lists(mem,avoid){return {hype:[...new Set(['leverage','unlock','seamless','cutting-edge','robust','best-in-class','game-changer','empower','empowers','supercharge','transform','unprecedented','synergy','world-class','innovative','holistic','elevate',...(avoid||[])])].filter(w=>!mem.allow.includes(w)),tells:["in today's fast-paced world","let's dive in","in the ever-evolving","at the end of the day","look no further"].filter(w=>!mem.allow.includes(w)),vague:['many','leading companies','significant','numerous','various'].filter(w=>!mem.allow.includes(w))}}
+function checkDraft(t,L){let html=esc(t);const hits={hype:0,tell:0,vague:0};const found=[];const rx=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ L.tells.forEach(p=>{html=html.replace(new RegExp(rx(p),'gi'),m=>{hits.tell++;found.push(p);return `<span class="hl" data-w="${esc(p)}">${m}</span>`})});
+ L.hype.forEach(w=>{html=html.replace(new RegExp('\\b'+rx(w)+'\\b(?![^<]*>)','gi'),m=>{hits.hype++;found.push(w);return `<span class="hl" data-w="${w}" title="Click to allow this word">${m}</span>`})});
+ L.vague.forEach(w=>{html=html.replace(new RegExp('\\b'+rx(w)+'\\b(?![^<]*>)','gi'),m=>{hits.vague++;found.push(w);return `<span class="hl w" data-w="${w}" title="Click to allow">${m}</span>`})});
+ return {html,...hits,total:hits.hype+hits.tell+hits.vague,found,score:Math.max(0,100-hits.hype*8-hits.tell*12-hits.vague*5)}}
+
+/* ===== accuracy tests: labelled sets, scored live ===== */
+const EVAL={
+bids(a){const mem=memFor(a.id);const set=[
+ ['The supplier shall provide a fixed-price proposal with milestone payments.',1,'Pricing','Must'],['All data must be hosted within the EU.',1,'Security','Must'],['Please describe your approach to training end users.',1,'Delivery','Should'],['The contract will be governed by English law.',0],['Bidders must disclose any conflicts of interest.',1,'Legal','Must'],['The supplier should state hourly rates for additional work.',1,'Pricing','Should'],['Responses must not exceed 20 pages.',1,'Submission','Must'],['The supplier shall maintain professional indemnity insurance.',1,'Legal','Must'],['Describe your incident response process for security breaches.',1,'Security','Should'],['This document provides background on the buyer\'s organisation.',0],['Provide a named project manager for the engagement.',1,'Delivery','Should'],['Service levels must include a four-hour response for critical issues.',1,'Support','Must'],['Include two references from the public sector.',1,'Experience','Should'],['The buyer reserves the right to cancel the process.',0],['Questions must be submitted by 10 January 2027.',1,'Submission','Must'],['The solution shall integrate with the existing SAP system.',1,'Delivery','Must'],['Describe how you will migrate legacy data.',1,'Delivery','Should'],['Payment terms are 60 days from invoice.',0],['The supplier must comply with GDPR.',1,'Security','Must'],['Pricing must be valid for 180 days.',1,'Pricing','Must']];
+ let tp=0,fp=0,fn=0,cat=0,pr=0;const miss=[];set.forEach(s=>{const det=REQ_RE.test(s[0].toLowerCase());if(det&&s[1]){tp++;const c=classify(s[0],mem);if(c===s[2])cat++;else miss.push(`Type: "${s[0]}" → ${c} (should be ${s[2]})`);if(priority(s[0])===s[3])pr++}else if(det){fp++;miss.push(`False alarm: "${s[0]}"`)}else if(s[1]){fn++;miss.push(`Missed: "${s[0]}"`)}});
+ return {n:set.length,rows:[['Finds the requirements (recall)',pctf(tp,tp+fn)+'%',`${tp} of ${tp+fn} real requirements`],['Ignores non-requirements (precision)',pctf(tp,tp+fp)+'%',`${fp} false alarm${fp===1?'':'s'}`],['Right type',pctf(cat,tp)+'%',`${cat} of ${tp}${mem.rules.length?`, using ${mem.rules.length} rule${mem.rules.length===1?'':'s'} you taught`:''}`],['Right priority (must vs should)',pctf(pr,tp)+'%',`${pr} of ${tp}`]],miss}},
+slides(a){const briefs=[['AI-ready data for SAP teams','CIO','Proof - Retail migration.txt'],['Finance data migration','CFO','Proof - Retail migration.txt'],['AI governance for security teams','CISO','Proof - Manufacturer AI governance.txt'],['Moving finance reporting to one platform','Business lead','Proof - Retail migration.txt'],['Scaling AI use cases safely','CIO','Proof - Manufacturer AI governance.txt']];
+ const proofs=S.slides.proof.map(f=>({file:f.name,text:field(f.text,'Proof'),tags:field(f.text,'Tags')}));let ok=0;const miss=[];briefs.forEach(b=>{const p=pickProof(b[0]+' '+b[1],proofs);if(p&&p.file===b[2])ok++;else miss.push(`"${b[0]}" picked ${p?p.file:'nothing'}`)});
+ const r=LOGIC.slides(a,ctxOf(a));const heads=(r.overview.match(/<h5>(.*?)<\/h5>/g)||[]).map(h=>h.replace(/<[^>]+>/g,''));const good=heads.filter(h=>h.split(/\s+/).length>=4).length;heads.filter(h=>h.split(/\s+/).length<4).forEach(h=>miss.push(`Headline too thin: "${h}"`));
+ return {n:briefs.length+heads.length,rows:[['Picks the right proof point',pctf(ok,briefs.length)+'%',`${ok} of ${briefs.length} labelled briefs`],['Headlines state a point (4+ words)',pctf(good,heads.length)+'%',`${good} of ${heads.length} slides`],['Every task has an owner and a date',r.plan.every(p=>p.owner&&p.due)?'100%':'Fail',`${r.plan.length} tasks`]],miss}},
+webinars(a){const b=allText(S.webinars.brief);const D=(parseDates(b)[0]||{}).d;const P=plan(a,D,WEB_TASKS,findPeople(S.webinars.people));
+ let dOK=0;P.forEach((p,i)=>{const ms=D.getTime()+WEB_TASKS[i][2]*864e5;let e=day0(new Date(ms+12*36e5));if(e<TODAY)e=TODAY;if(iso(p.due)===iso(e))dOK++});
+ const lab={'A. Rao':'Call personally','B. Singh':'Standard','C. Gupta':'Call personally','D. Menon':'Standard','E. Paul':'Call personally','F. Joseph':'Priority','G. Iqbal':'Standard','H. Varma':'Call personally','I. Shah':'Standard','J. Roy':'Call personally'};
+ const rows=[...csv(allText(S.webinars.regs)),{name:'I. Shah',title:'Head chef',company:'Cafe',target:'no'},{name:'J. Roy',title:'Global Director, Data',company:'Lumen Bank',target:'yes'}];let tOK=0;const miss=[];rows.forEach(x=>{const t=tier(x);if(t===lab[x.name])tOK++;else miss.push(`${x.name} (${x.title}) → ${t}, labelled ${lab[x.name]}`)});
+ const exp=Math.round((96+81+105)/(240+180+310)*100);const got=num(LOGIC.webinars(a,{brief:S.webinars.brief,past:S.webinars.past,people:[],regs:[]}).stats[1][0]);
+ return {n:P.length+rows.length+1,rows:[['Countdown dates correct',pctf(dOK,P.length)+'%',`${dOK} of ${P.length}, checked with separate date maths`],['Attendance benchmark correct',got===exp?'100%':'Fail',`${got}% vs ${exp}% worked out by hand`],['Registrant tiering',pctf(tOK,rows.length)+'%',`${tOK} of ${rows.length} labelled registrants`]],miss}},
+events(a){const ctx=ctxOf(a);const r=LOGIC.events(a,ctx);const lab=[['Venue quote: 3,400',3400],['Quote: 650 for AV',650],['Quote: 12,500 including tax',12500],['Quote: 1,250.50 for catering',1250.5],['We can do it for 2,000 all in.',2000]];let qOK=0;const miss=[];lab.forEach(l=>{const v=readQuote(l[0]);if(v===l[1])qOK++;else miss.push(`"${l[0]}" read as ${isNaN(v)?'nothing':v}`)});
+ const acc=csv(allText(ctx.accounts));const owned=acc.filter(x=>x.owner).length;const total=[...r.overview.matchAll(/data-amt="(-?\d+)"/g)].reduce((s,m)=>s+ +m[1],0);const bd=num(field(allText(ctx.brief),'Budget'));
+ return {n:lab.length+acc.length+1,rows:[['Reads supplier quote amounts',pctf(qOK,lab.length)+'%',`${qOK} of ${lab.length} labelled emails`],['Budget lines add up to the budget',total===bd?'100%':'Fail',`${total.toLocaleString()} of ${bd.toLocaleString()}`],['Every target account has an owner',pctf(owned,acc.length)+'%',`${owned} of ${acc.length}`]],miss}},
+stories(){const set=[[`"We cut onboarding from six weeks to two." That was the headline for us. Costs fell by 18%.`,1,1],[`Before, every report was manual. "It finally feels like one team." We now close in three days.`,1,1],[`The rollout took four months. "Support was there at 2am when we needed it." "I'd recommend them to any CFO."`,2,1],[`Revenue per rep went up by a third after launch. Nobody wants the old process back.`,0,1]];
+ let q=0,qt=0,n=0,nt=0;const miss=[];set.forEach(s=>{const e=extractStory(s[0]);q+=Math.min(e.quotes.length,s[1]);qt+=s[1];n+=Math.min(e.nums.length,s[2]);nt+=s[2];if(e.quotes.length!==s[1]||e.nums.length!==s[2])miss.push(`"${s[0].slice(0,58)}…" found ${e.quotes.length} quotes and ${e.nums.length} numbers (labelled ${s[1]} and ${s[2]})`)});
+ return {n:set.length,rows:[['Finds every quote',pctf(q,qt)+'%',`${q} of ${qt}`],['Flags every number for confirmation',pctf(n,nt)+'%',`${n} of ${nt}. Numbers inside quotes go through quote approval`],['Publishes without approval','Never','A hard rule, not a score']],miss}},
+content(a){const mem=memFor(a.id);const avoid=(field(allText(ctxOf(a).guide),'Avoid')||'').split(/,\s*/).map(s=>s.trim().toLowerCase()).filter(Boolean);const L=lists(mem,avoid);
+ const set=[["We leverage synergy to unlock value.",['leverage','synergy','unlock']],["Our platform helps finance teams close the month two days faster.",[]],["In today's fast-paced world, many companies need a robust solution.",["in today's fast-paced world",'many','robust']],["Let's dive in: a seamless, world-class experience.",["let's dive in",'seamless','world-class']],["We help many teams ship faster with a best in class setup.",['many','best in class']],["Significant savings for numerous clients.",['significant','numerous']]];
+ let tp=0,fp=0,fn=0;const miss=[];set.forEach(s=>{const exp=s[1].filter(e=>!mem.allow.includes(e));const f=checkDraft(s[0],L).found;f.forEach(x=>{if(exp.includes(x))tp++;else{fp++;miss.push(`False flag "${x}"`)}});exp.forEach(e=>{if(!f.includes(e)){fn++;miss.push(`Missed "${e}" in "${s[0]}"`)}})});
+ return {n:set.length,rows:[['Catches flagged phrases (recall)',pctf(tp,tp+fn)+'%',`${tp} of ${tp+fn}${mem.allow.length?`; ${mem.allow.length} word${mem.allow.length===1?'':'s'} you allowed are excluded`:''}`],['No false flags (precision)',pctf(tp,tp+fp)+'%',`${fp} false flag${fp===1?'':'s'}`]],miss}},
+performance(a){const sets=[[['W1','A',1000,50,20,10,5,40000],['W2','A',1200,60,24,12,6,50000],['W2','B',800,40,10,4,2,9000]],[['W1','X',500,10,5,2,1,3000],['W2','X',600,12,6,3,3,15000]],[['W1','P',2000,100,40,20,10,90000],['W2','P',1800,90,45,25,12,110000],['W2','Q',900,30,12,6,0,0]]];
+ let ok=0,tot=0;const miss=[];sets.forEach((s,i)=>{const c={crm:[F('t.csv','week,channel,spend,leads,mqls,sqls,meetings,pipeline\n'+s.map(r=>r.join(',')).join('\n'))],targets:[],last:[],ads:[]};const r=LOGIC.performance(a,c);const Lw=s.filter(x=>x[0]==='W2');const exp=[Lw.reduce((a,x)=>a+x[5],0),Lw.reduce((a,x)=>a+x[6],0),Lw.reduce((a,x)=>a+x[7],0),Math.round(Lw.reduce((a,x)=>a+x[2],0)/Lw.reduce((a,x)=>a+x[6],0))];const got=r.stats.map(x=>num(x[0]));exp.forEach((e,j)=>{tot++;if(e===got[j])ok++;else miss.push(`Set ${i+1}: got ${got[j]}, expected ${e}`)})});
+ return {n:sets.length,rows:[['Metrics match a separate calculation',pctf(ok,tot)+'%',`${ok} of ${tot} values across ${sets.length} test datasets`],['Numbers written by the AI','0','Code calculates; the AI only writes the commentary']],miss}}
+};
+
+/* ===== state + render ===== */
+const CTX={};AG.forEach(a=>{CTX[a.id]={};a.slots.forEach(s=>CTX[a.id][s.k]=(S[a.id][s.k]||[]).slice())});
+const ctxOf=a=>CTX[a.id];
+const rail=$('#rail'),pane=$('#pane');
+rail.innerHTML=AG.map(a=>`<button role="tab" id="t-${a.id}" aria-controls="pane" aria-selected="false" data-id="${a.id}"><span class="n">${a.n}</span><span><b>${a.name}</b><small>${a.tag}</small></span></button>`).join('');
+const ext=n=>(String(n).split('.').pop()||'').slice(0,4).toUpperCase();
+const TEXT_EXT=/\.(txt|md|csv|tsv|eml|html?|json)$/i;
+
+function slotHTML(a,s){const fs=CTX[a.id][s.k];return `<div class="slot" data-slot="${s.k}"><div class="slot-h"><div><b>${s.label}</b><small>${s.hint}</small></div><span class="kind">${s.kind}</span></div>
+ ${fs.length?`<ul class="files">${fs.map(f=>`<li class="${f.bin?'bin':''}"><span class="ficon">${esc(ext(f.name))}</span><span title="${esc(f.name)}">${esc(f.name)}</span><em>${f.bin?'name only':f.sample?'sample':Math.max(1,Math.ceil(f.size/1024))+' KB'}</em></li>`).join('')}</ul>`:`<p class="empty">Drop ${s.kind==='Folder'?'files':'a file'} here</p>`}
+ <div class="slot-a"><label class="sbtn">Add your own<input type="file" class="sr" ${s.kind==='Folder'?'multiple':''} data-in="${s.k}"></label><button class="sbtn" data-sample="${s.k}">Sample</button><button class="sbtn" data-clear="${s.k}">Clear</button></div></div>`}
+
+async function readFiles(list){const out=[];for(const f of list){if(TEXT_EXT.test(f.name)&&f.size<3e6){out.push({name:f.name,text:await f.text(),size:f.size})}else out.push({name:f.name,text:'',size:f.size,bin:true})}return out}
+
+let CUR=null,LAST=null,TAB='overview';
+function show(id,push){const a=AG.find(x=>x.id===id)||AG[0];CUR=a;TAB='overview';
+ rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===a.id));
+ pane.innerHTML=`<span class="mono">${a.n} · ${a.name} agent</span><h2>${a.h}</h2><p class="lead">${a.lead}</p>
+ ${intsHTML(a)}
+ <div class="sec"><h3><span class="step">1</span>Sample output</h3><p class="sub">What the agent produces from a fictional company's files. Click through the tabs: plan, people, messages, autopilot.</p>
+ <details class="ctx"><summary><span><b>Context it read</b> <span class="small">· ${a.slots.map(s=>s.label).join(' · ')}</span></span><em>Swap in your own ↓</em></summary><p class="small" style="margin:0 0 10px">Text, CSV and email files are read in your browser and never uploaded. PDF, Word and PowerPoint are listed by name here; the full agent reads them.</p><div class="slots" id="slots">${a.slots.map(s=>slotHTML(a,s)).join('')}</div>
+ <div class="btns"><button class="btn" id="run">Run the ${a.name} agent →</button><span class="note" id="memnote"></span></div></details>
+ <div class="log" id="log" aria-live="polite"></div>
+ <div class="res" id="res"></div></div>
+ <div class="sec"><h3><span class="step">2</span>What the full agent looks like</h3><p class="sub">The same workflow, wired into your systems, with people at every decision.</p><div class="arch">${a.arch.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div></div>
+ <div class="sec"><h3><span class="step">3</span>How accurate is it?</h3><p class="sub">Run the test yourself. It scores this sneak peek's rules against a small set of labelled examples, and shows what it got wrong. Teach the agent above, then run it again.</p><div class="acc" id="acc"><button class="btn sm" id="evalb">Run the accuracy test</button></div>
+ <p class="note">Before the full agent runs unsupervised, it is scored the same way on your own past work (old bids, decks, reports), and the scores stay visible to your team.</p></div>
+ <div class="gate" id="gate"><h3>Want the full ${a.name} agent for your team?</h3><p>The full version runs on Claude inside your own Microsoft 365 or Google Workspace, with your templates, approvals and data. Ask for it, or pick a time to walk through it with me.</p>
+ <form id="gf"><div class="row"><div><label for="gn">Name</label><input id="gn" required autocomplete="name"></div><div><label for="ge">Work email</label><input id="ge" type="email" required autocomplete="email"></div><div><label for="gc">Company</label><input id="gc" required autocomplete="organization"></div><div><label for="gr">Role</label><input id="gr"></div></div><div><label for="gm">What would you use it for?</label><textarea id="gm"></textarea></div>
+ <div class="btns"><button class="btn" type="submit" data-k="agent">Request the full agent</button><button class="btn ghost" type="submit" data-k="call">Book a call</button></div><p class="note">${CAL_URL?'"Book a call" opens my calendar so you can pick a slot.':'"Request" opens your email with the details filled in. "Book a call" opens a Google Calendar invite with me already added as a guest, so I get it as soon as you save it.'} Nothing is stored on this site.</p></form></div>
+ <p class="src">Patterns researched from: ${a.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p>`;
+ bindSlots(a);$('#run').onclick=()=>run(a,true);$('#evalb').onclick=()=>evalRun(a);bindGate(a);
+ const sb=$('#t-'+a.id);if(sb&&innerWidth<980)sb.scrollIntoView({block:'nearest',inline:'center'});
+ if(push!==false)history.replaceState(null,'','#'+a.id);
+ run(a,false)}
+
+function memNote(a){const m=memFor(a.id);const n=Object.keys(m.owner).length+m.rules.length+m.allow.length;const el=$('#memnote');if(el)el.textContent=n?`Using ${n} thing${n===1?'':'s'} it has learned from you`:'Learns from every correction you make'}
+
+function addTo(a,k,fs){const s=a.slots.find(x=>x.k===k);CTX[a.id][k]=s.kind==='File'?fs.slice(0,1):[...CTX[a.id][k].filter(f=>!f.sample),...fs];refreshSlot(a,k);toast(`Added ${fs.length} file${fs.length===1?'':'s'} to ${s.label}. Run the agent to use ${fs.length===1?'it':'them'}.`)}
+function bindSlots(a){const box=$('#slots');
+ box.querySelectorAll('[data-in]').forEach(inp=>inp.onchange=async()=>{const fs=await readFiles(inp.files);if(fs.length)addTo(a,inp.dataset.in,fs)});
+ box.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{CTX[a.id][b.dataset.sample]=(S[a.id][b.dataset.sample]||[]).slice();refreshSlot(a,b.dataset.sample)});
+ box.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{CTX[a.id][b.dataset.clear]=[];refreshSlot(a,b.dataset.clear)});
+ box.querySelectorAll('.slot').forEach(el=>{if(el.dataset.bound)return;el.dataset.bound=1;const k=el.dataset.slot;['dragenter','dragover'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('drag')}));['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('drag')}));
+  el.addEventListener('drop',async e=>{const fs=await readFiles([...e.dataTransfer.files]);if(fs.length)addTo(a,k,fs)})})}
+function refreshSlot(a,k){const el=document.querySelector(`.slot[data-slot="${k}"]`);const s=a.slots.find(x=>x.k===k);el.outerHTML=slotHTML(a,s);bindSlots(a)}
+
+function run(a,animate){let R;try{R=LOGIC[a.id](a,CTX[a.id])}catch(e){console.error(e);$('#res').innerHTML='<p class="pp">Could not read that context. Try the samples to see the expected format.</p>';$('#res').classList.add('on');return}
+ LAST=R;const log=$('#log'),res=$('#res');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const anim=animate&&!reduce;
+ log.innerHTML=R.log.map((l,i)=>`<div style="animation-delay:${anim?i*.28:0}s">→ ${l}</div>`).join('');log.classList.add('on');
+ const paint=()=>{renderRes(a,R);res.classList.add('on')};
+ if(anim){res.classList.remove('on');setTimeout(paint,R.log.length*280+150)}else paint();memNote(a)}
+
+function renderRes(a,R){const res=$('#res');const m=memFor(a.id);const nMem=Object.keys(m.owner).length+m.rules.length+m.allow.length;
+ const tabs=[['overview','Overview'],['plan','Master plan',R.plan.length],['people','People',R.people.length],['msgs','Messages',R.msgs.length],['auto','Autopilot',R.auto.length],['mem','Memory',nMem]];
+ res.innerHTML=`<div class="stats">${R.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <div class="tabs" role="tablist" aria-label="Results" style="margin-top:16px">${tabs.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${t[0]===TAB}">${t[1]}${t[2]!=null?`<sup>${t[2]}</sup>`:''}</button>`).join('')}</div><div id="tabbody"></div>`;
+ res.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;renderRes(a,R)});
+ const body=$('#tabbody');const rerun=()=>run(a,false);
+ if(TAB==='overview'){body.innerHTML=R.overview;R.bind&&R.bind(rerun)}
+ if(TAB==='plan'){const names=[...new Set([...R.people.filter(p=>p.role).map(p=>p.name),...R.plan.map(p=>p.owner),a.fallback])];
+  body.innerHTML=`<p class="pp">${R.anchorLabel}: <b>${fmtD(R.anchor)}</b>. Change an owner and the agent remembers who owns that kind of work. ${R.plan.some(p=>p.late)?'<span class="pill s">Timeline compressed: some dates have passed</span>':''}</p>
+  <div class="tblw"><table class="tbl"><tr><th>#</th><th>Task</th><th>Workstream</th><th>Owner</th><th>Due</th><th>Who acts</th><th>Status</th></tr>${R.plan.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.task)}</td><td>${esc(p.type)}</td><td><select data-own="${i}" aria-label="Owner for ${esc(p.task)}"${p.learned?' class="learned" title="Learned from your correction"':''}>${names.map(n=>`<option${n===p.owner?' selected':''}>${esc(n)}</option>`).join('')}</select></td><td>${fmtD(p.due)}</td><td>${p.gate?'<span class="pill s">Human sign-off</span>':'<span class="pill ok">Agent</span>'}</td><td><select data-st="${i}" aria-label="Status for ${esc(p.task)}">${['To do','In progress','Done'].map(s=>`<option${s===p.status?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>
+  <div class="btns"><button class="btn sm" id="dl">Download master plan (opens in Excel)</button><span class="note">In the full agent this is a live Excel file in SharePoint that updates as people reply in Teams.</span></div>`;
+  body.querySelectorAll('[data-own]').forEach(s=>s.onchange=()=>{const p=R.plan[+s.dataset.own];m.owner[p.type]=s.value;m.edits++;saveMem();toast(`Learned: ${p.type} work goes to ${s.value}. Re-running with that rule…`);rerun()});
+  body.querySelectorAll('[data-st]').forEach(s=>s.onchange=()=>{R.plan[+s.dataset.st].status=s.value});
+  $('#dl').onclick=()=>{const rows=[['Task','Workstream','Owner','Due','Who acts','Status'],...R.plan.map(p=>[p.task,p.type,p.owner,iso(p.due),p.gate?'Human sign-off':'Agent',p.status])];const c=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\r\n');const blob=new Blob(['\ufeff'+c],{type:'text/csv'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=`${a.id}-master-plan.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}}
+ if(TAB==='people'){const own={};R.plan.forEach(p=>{(own[p.owner]=own[p.owner]||new Set()).add(p.type)});
+  body.innerHTML=R.people.length?`<p class="pp">Found in your files: names, roles and emails from headers, signatures and named lines. Owners are matched by role.</p><div class="tblw"><table class="tbl"><tr><th>Name</th><th>Role</th><th>Email</th><th>Owns</th><th>Found in</th></tr>${R.people.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.role||'-')}</td><td class="small">${esc(p.email||'-')}</td><td>${own[p.name]?[...own[p.name]].map(x=>`<span class="pill g">${esc(x)}</span>`).join(' '):'<span class="small">-</span>'}</td><td class="small">${esc(p.src)}</td></tr>`).join('')}</table></div>`:'<p class="pp">No people found. Add email threads (with From/To lines and signatures) to the context.</p>'}
+ if(TAB==='msgs'){body.innerHTML=`<p class="pp">Drafted from the context. Anything marked <b>needs approval</b> waits for a person; the rest goes out on the schedule.</p><div class="msgs">${R.msgs.map(x=>`<div class="msg"><div class="msg-h"><span class="app ${x.app}">${x.app==='t'?'TEAMS':'OUTLOOK'}</span>${esc(x.title)}${x.gate?'<span class="gatebadge">needs approval</span>':''}</div><div class="msg-b">${x.app==='t'?x.body:esc(x.body)}</div></div>`).join('')}</div>`}
+ if(TAB==='auto'){body.innerHTML=`<p class="pp">What it does on its own once switched on. Orange steps wait for a person.</p><div class="tl">${[...R.auto].sort((x,y)=>x[0]-y[0]).map(x=>`<div class="${x[2]?'g':''}"><b>${fmtD(x[0]<TODAY?TODAY:x[0])}</b><span>${esc(x[1])}${x[2]?' · waits for approval':''}</span></div>`).join('')}</div>`}
+ if(TAB==='mem'){const items=[...Object.entries(m.owner).map(([k,v])=>({t:`${esc(k)} work goes to <b>${esc(v)}</b>`,del:()=>{delete m.owner[k]}})),...m.rules.map((r,i)=>({t:`Requirements mentioning "<b>${esc(r.w)}</b>" are ${esc(r.cat)} <span class="small">(taught on ${esc(r.from)})</span>`,del:()=>{m.rules.splice(i,1)}})),...m.allow.map((w,i)=>({t:`"<b>${esc(w)}</b>" is fine for your brand`,del:()=>{m.allow.splice(i,1)}}))];
+  body.innerHTML=`<p class="pp">Every correction becomes a rule. ${m.edits} correction${m.edits===1?'':'s'} so far, stored only in this browser.</p>${items.length?`<div class="mem">${items.map((x,i)=>`<div><span>${x.t}</span><button class="sbtn" data-forget="${i}">Forget</button></div>`).join('')}</div>`:`<p class="pp small">Nothing learned yet. Try it: in the Master plan, change an owner${a.id==='bids'?", or change a requirement's Type in the Overview":a.id==='content'?', or click a highlighted word in the draft':''}. The agent re-runs with what you taught it.</p>`}
+  <p class="note">In the full agent, memory is shared across your team, reviewed monthly, and every rule shows who taught it.</p>`;
+  body.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>{items[+b.dataset.forget].del();saveMem();toast('Forgotten.');rerun()})}}
+
+function evalRun(a){const r=EVAL[a.id](a);$('#acc').innerHTML=`<div class="tblw"><table class="tbl"><tr><th>Check</th><th>Score</th><th>Detail</th></tr>${r.rows.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td><td class="small">${esc(x[2])}</td></tr>`).join('')}</table></div>
+ ${r.miss.length?`<h4>What it got wrong</h4>${r.miss.slice(0,8).map(m=>`<p class="small">• ${esc(m)}</p>`).join('')}<p class="small">Fixed rules miss cases like these. The full agent uses Claude for judgement, learns from corrections, and keeps people on every decision.</p>`:'<p class="small" style="margin-top:10px">No misses on this set.</p>'}<div class="btns"><button class="btn sm ghost" id="evalb">Run again</button><span class="note">Tested ${new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} on ${r.n} labelled items.</span></div>`;$('#evalb').onclick=()=>evalRun(a)}
+
+function bindGate(a){let kind='agent';$('#gf').querySelectorAll('button[type=submit]').forEach(b=>b.onclick=()=>kind=b.dataset.k);
+ $('#gf').onsubmit=e=>{e.preventDefault();const v=k=>$('#'+k).value.trim();const details=`Name: ${v('gn')}\nEmail: ${v('ge')}\nCompany: ${v('gc')}\nRole: ${v('gr')}\nUse: ${v('gm')}`;
+  if(kind==='call'){if(CAL_URL){window.open(CAL_URL+(CAL_URL.includes('?')?'&':'?')+`name=${encodeURIComponent(v('gn'))}&email=${encodeURIComponent(v('ge'))}`,'_blank','noopener');return}
+   let d=addDays(TODAY,1);while([0,6].includes(d.getDay()))d=addDays(d,1);const st=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),5,30)),en=new Date(st.getTime()+30*60000);const z=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+   const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${a.name} agent: call with DJ`)}&dates=${z(st)}/${z(en)}&add=${encodeURIComponent(EMAIL)}&details=${encodeURIComponent(`Walkthrough of the ${a.name} agent.\n\n${details}\n\nPick any time that suits you; DJ is in IST (UTC+5:30).`)}`;
+   window.open(url,'_blank','noopener');toast('Calendar invite opened. Adjust the time and save; DJ is already a guest.');return}
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(`Full ${a.name} agent request`)}&body=${encodeURIComponent(`Hi DJ,\n\nI would like the full ${a.name} agent.\n\n${details}\n`)}`}}
+
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+rail.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const bs=[...rail.querySelectorAll('button')];const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();show(n.dataset.id)});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(AG.some(a=>a.id===id)&&(!CUR||CUR.id!==id))show(id,false)});
+show(AG.some(a=>a.id===location.hash.slice(1))?location.hash.slice(1):'bids',false);
+</script>
+</body>
+</html>
