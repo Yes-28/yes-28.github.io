@@ -176,6 +176,17 @@ details.cs[open] .pl{transform:rotate(45deg)}
 @media(max-width:560px){.rail{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
 
 /* views */
+.edge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.edge .t{min-height:260px;display:flex;flex-direction:column;gap:14px}
+.edge .n{font:500 11.5px var(--mono);color:var(--b);letter-spacing:.05em}
+.edge h3{margin:0;font-size:clamp(21px,1.9vw,26px);font-weight:500;letter-spacing:-.025em;line-height:1.15}
+.edge p{margin:0;color:#c3c4cd;font-size:15px}
+.edge small{margin-top:auto;color:var(--mute);font-size:13px}
+.edgecta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.edgecta a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line2);text-decoration:none;font-size:14.5px;transition:border-color .3s,background .3s}
+.edgecta a:hover{border-color:var(--ink);background:var(--panel)}
+.edgecta a.p{background:var(--ink);color:#08090b;border-color:var(--ink);font-weight:600}
+@media(max-width:900px){.edge{grid-template-columns:1fr}.edge .t{min-height:0}}
 .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .views .t{min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:transform .5s var(--ease)}
 .views .t:hover{transform:translateY(-6px)}
@@ -270,7 +281,7 @@ footer a{text-decoration:none}
 <header>
  <nav class="navp" aria-label="Main">
   <a class="me" href="#top">DJ Mandal</a>
-  <a class="l" href="#work">Work</a><a class="l" href="#ai">AI</a><a class="l" href="#research">Research</a><a class="l" href="#tracking">Tracking</a><a class="l" href="#views">Views</a><a class="l" href="#path">Path</a><a class="l" href="#hire">Hire me</a>
+  <a class="l" href="#edge">Edge</a><a class="l" href="#work">Work</a><a class="l" href="#ai">AI</a><a class="l" href="#research">Research</a><a class="l" href="#tracking">Tracking</a><a class="l" href="#views">Views</a><a class="l" href="#path">Path</a><a class="l" href="#hire">Hire me</a>
   <a class="cta mag" href="#contact" data-cur="Talk">Let's talk</a>
  </nav>
 </header>
@@ -280,7 +291,7 @@ footer a{text-decoration:none}
  <div class="aur" aria-hidden="true"><b></b><b></b><b></b></div>
  <div class="wrap">
   <div class="row">
-   <span class="status"><i></i>Open to GTM leadership roles</span>
+   <span class="status"><i></i>Open to roles and select projects</span>
    <span class="mono" id="clock">Hyderabad · IST</span>
   </div>
   <h1 class="kin" id="h" aria-label="I turn complex enterprise tech into pipeline.">I turn complex enterprise tech into <em class="s grad">pipeline.</em></h1>
@@ -323,6 +334,18 @@ footer a{text-decoration:none}
  </div>
 </section>
 
+<section id="edge" aria-labelledby="eh">
+ <div class="wrap">
+  <div class="sh rv"><h2 id="eh">New category, <em class="s grad">enterprise buyer</em></h2><p>Most security and AI products are hard to sell for the same reason: the category is new and the buyer is careful. I've worked every stage of that sale, from the buyer's side to the signed contract.</p></div>
+  <div class="edge">
+   <article class="t rv"><span class="n">01 · THE BUYER'S SIDE</span><h3>I know what a CISO asks before buying</h3><p>At Deloitte and EY I assessed security for enterprises: frameworks, third-party risk, controls. I write messaging that answers a risk team's questions before they ask them.</p><small>Deloitte · EY</small></article>
+   <article class="t rv" style="--d:.06s"><span class="n">02 · THE NEW CATEGORY</span><h3>I've sold something buyers had no budget line for</h3><p>Whatfix had to explain digital adoption to enterprises that had never bought it. I ran the field events and ABM that turned that story into pipeline across the US and EMEA.</p><small>Whatfix</small></article>
+   <article class="t rv" style="--d:.12s"><span class="n">03 · THE SIGNED CONTRACT</span><h3>I take deals through procurement</h3><p>At Applexus I work on enterprise bids: requirements, security answers, commercial sign-off. I know what happens after a buyer says yes.</p><small>Applexus</small></article>
+  </div>
+  <div class="edgecta rv"><a class="p" href="guide.html" data-cur="Read">Read: who buys AI security, and what they ask →</a><a href="#research" data-cur="Scroll">See the AI governance research ↓</a><a href="#hire" data-cur="Scroll">Role or project: how I work ↓</a></div>
+ </div>
+</section>
+
 <section id="work" aria-labelledby="wh">
  <div class="wrap">
   <div class="sh rv"><h2 id="wh">Selected <em class="s">work</em></h2><p>Four pieces of work, strongest first. Open one for the situation, my role, what I did and what changed.</p></div>
@@ -359,7 +382,7 @@ footer a{text-decoration:none}
 
 <section id="research" aria-labelledby="rh">
  <div class="wrap">
-  <div class="sh rv"><h2 id="rh">Security &amp; AI <em class="s grad">research</em></h2><p>Independent work on AI governance and AI security, from market thesis to control architecture. Written for the buyers I've sat beside.</p></div>
+  <div class="sh rv"><h2 id="rh">Security &amp; AI <em class="s grad">research</em></h2><p>Independent work on AI governance and AI security, from market thesis to control architecture. It's the homework I'd bring to any security or AI product on day one.</p></div>
   <div class="rs">
    <a class="t rv big" href="security-index.html" data-cur="Read"><span class="mono">Portfolio · enterprise security GTM</span><div><h3>Turning security and AI-governance capability into a market a buyer trusts</h3><p>Four connected studies plus a market brief. Start here.</p></div><span class="go">↗</span></a>
    <a class="t rv" style="--d:.05s" href="security-case-study-1.html" data-cur="Read"><span class="mono">01 · Market thesis</span><h3>The AI governance opportunity</h3><span class="go">↗</span></a>
@@ -413,7 +436,7 @@ footer a{text-decoration:none}
 
 <section id="hire" aria-labelledby="hh">
  <div class="wrap">
-  <div class="sh rv"><h2 id="hh">Work <em class="s grad">with me</em></h2><p>Independent product marketing and demand generation for B2B SaaS, AI and cybersecurity teams. I join for a sprint or a few days a month, and leave behind a system your team keeps running.</p></div>
+  <div class="sh rv"><h2 id="hh">Work <em class="s grad">with me</em></h2><p>Product marketing and demand generation for B2B SaaS, AI and cybersecurity teams. Full-time, fractional or a single sprint: the playbook is the same, and it leaves behind a system your team keeps running.</p></div>
   <div class="offers">
    <div class="offer rv"><span class="n">01 · POSITIONING</span><h3>Positioning and messaging sprint</h3><p>For teams whose buyers can't say what makes them different.</p><ul><li>ICP and buying committee map</li><li>Message house and proof points</li><li>Competitive one-pagers</li><li>First-meeting deck narrative</li></ul><span class="out">→ Sales and marketing tell one story</span></div>
    <div class="offer rv" style="--d:.05s"><span class="n">02 · PIPELINE</span><h3>Webinar and event pipeline engine</h3><p>For teams running events that fill rooms but not the pipeline.</p><ul><li>Programme and topic calendar</li><li>Promotion and reminder flows</li><li>Run of show with research polls</li><li>Tiered follow-up into sales</li></ul><span class="out">→ Every session ends in meetings</span></div>

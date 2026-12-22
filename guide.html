@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who buys AI security, and what they ask · DJ Mandal</title>
+<meta name="description" content="A field guide for founders of AI security and AI governance startups: who signs off on the purchase, the six questions they ask, what most homepages miss, and a first-90-days go-to-market plan. By Divya Jyoti Mandal (DJ).">
+<link rel="canonical" href="https://yes-28.github.io/guide.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090b;--panel:#101116;--panel2:#15161d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--ink:#f3f3ef;--mute:#8d8e98;--a:#8f9dff;--b:#5ee2f0;--live:#b9f56a;--warn:#ffb86b;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}::selection{background:var(--a);color:#08090b}
+.wrap{width:min(900px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,9,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 0;width:min(1100px,100% - 40px)}
+header a{text-decoration:none;font-size:14px}.back{color:var(--mute)}.back:hover{color:var(--ink)}
+.cta{font-weight:600;background:var(--ink);color:#08090b;padding:8px 14px;border-radius:999px}
+.mono{font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400}
+.grad{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{padding:70px 0 20px}
+h1{margin:14px 0 0;font-size:clamp(40px,6vw,72px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.lede{color:#c3c4cd;font-size:clamp(17px,1.6vw,20px);margin:22px 0 0;max-width:62ch}
+.meta{margin-top:18px;color:var(--mute);font-size:14px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 6px;font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+h2 + p.sub{margin:0 0 20px;color:var(--mute)}
+p{margin:12px 0;color:#d3d4dc}
+.room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.room div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.room b{display:block;font-weight:500;font-size:16px}.room small{display:block;font:500 11px var(--mono);color:var(--b);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.room span{color:var(--mute);font-size:14px;line-height:1.5;display:block;margin-top:6px}
+ol.qs{list-style:none;counter-reset:q;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+ol.qs li{counter-increment:q;border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;position:relative;background:var(--panel)}
+ol.qs li::before{content:counter(q,decimal-leading-zero);position:absolute;left:18px;top:16px;font:500 13px var(--mono);color:var(--b)}
+ol.qs b{font-weight:500;font-size:17px;display:block}ol.qs span{color:var(--mute);font-size:15px;display:block;margin-top:4px}
+.miss{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.miss div{border-radius:16px;padding:16px;border:1px solid var(--line)}
+.miss .bad{background:rgba(255,122,144,.06);border-color:rgba(255,122,144,.25)}.miss .good{background:rgba(185,245,106,.05);border-color:rgba(185,245,106,.25)}
+.miss small{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase}.miss .bad small{color:#ff9aab}.miss .good small{color:var(--live)}
+.miss ul{margin:8px 0 0;padding-left:18px;color:#d3d4dc;font-size:15px}.miss li{margin:4px 0}
+.plan{border-left:1px solid var(--line2);margin:18px 0 0 8px;padding-left:22px}
+.plan div{position:relative;padding:8px 0 14px}.plan div::before{content:"";position:absolute;left:-28px;top:16px;width:11px;height:11px;border-radius:50%;background:var(--b)}
+.plan b{font-weight:500;font-size:17px}.plan small{font:500 11.5px var(--mono);color:var(--b);margin-right:10px}.plan p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.end{margin:30px 0 70px;border-radius:22px;padding:28px;border:1px solid var(--line2);background:radial-gradient(500px 260px at 100% 0%,rgba(94,226,240,.16),transparent 60%),radial-gradient(500px 260px at 0% 100%,rgba(91,43,181,.32),transparent 60%),#0e0f1a}
+.end h2{font-size:clamp(24px,2.6vw,32px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:14.5px;border:1px solid var(--line2)}
+.btn.p{background:var(--ink);color:#08090b;border-color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.room,.miss{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="back" href="index.html">← DJ Mandal · Portfolio</a><a class="cta" href="index.html#contact">Let's talk</a></div></header>
+<main class="wrap">
+ <div class="hero">
+  <span class="mono">Field guide · for founders of AI security and AI governance startups</span>
+  <h1>Who buys AI security, and <em class="s grad">what they ask.</em></h1>
+  <p class="lede">A new category, a careful buyer and no customer logos yet. This is the sale most early security and AI startups face. Here is how it looks from the buyer's side of the table, and what to do about it in your first 90 days.</p>
+  <p class="meta">By Divya Jyoti Mandal (DJ) · security consultant at Deloitte and EY, then go-to-market at Whatfix and Applexus</p>
+ </div>
+
+ <section>
+  <h2>Who is in the room</h2>
+  <p class="sub">An AI governance or AI security tool rarely has one buyer. Expect most of these people before a contract is signed.</p>
+  <div class="room">
+   <div><small>Owns the decision</small><b>CISO or head of security</b><span>Wants a risk they can name, reduced, without another console to staff.</span></div>
+   <div><small>Has to run it</small><b>IT and platform teams</b><span>Want to know what it touches: identity, browsers, endpoints, the AI tools already in use.</span></div>
+   <div><small>Can stop it</small><b>Legal, privacy and the data protection officer</b><span>Want to know what data your product sees, where it goes and who can read it.</span></div>
+   <div><small>Maps it to policy</small><b>Risk and compliance</b><span>Want the frameworks it supports, and evidence they can show an auditor.</span></div>
+   <div><small>Wants the AI to work</small><b>The business sponsor</b><span>The team pushing AI adoption. Your best ally if you speed them up, your blocker if you slow them down.</span></div>
+   <div><small>Arrives last</small><b>Procurement</b><span>Security questionnaire, data processing agreement, insurance, references. Slow if you are not ready.</span></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>The six questions they ask</h2>
+  <p class="sub">In some form, every one of these comes up. The vendor who answers them first looks like the safe choice.</p>
+  <ol class="qs">
+   <li><b>What risk does this remove that we can't handle today?</b><span>Name the incident they fear, in their words, not a feature list.</span></li>
+   <li><b>How does it map to the frameworks we already report on?</b><span>ISO 27001, NIST's AI Risk Management Framework, SOC 2, the EU AI Act where it applies. Show the mapping.</span></li>
+   <li><b>What data does it see, and where does that data go?</b><span>A one-page data-flow diagram ends half the legal conversation.</span></li>
+   <li><b>How does it fit what we already run?</b><span>Identity provider, SIEM, data loss prevention, the browser. Integration effort is a cost they will estimate.</span></li>
+   <li><b>Who else like us uses it?</b><span>Without logos, a design-partner story or a named advisor from their world does the job.</span></li>
+   <li><b>Will it survive our procurement?</b><span>Have the security pack ready before anyone asks: questionnaire answers, policies, pen-test summary, data processing terms.</span></li>
+  </ol>
+ </section>
+
+ <section>
+  <h2>What most homepages miss</h2>
+  <p class="sub">Read your own homepage as a risk team would. Most early-stage sites in this space lean on the left column.</p>
+  <div class="miss">
+   <div class="bad"><small>Reads as risky</small><ul><li>"AI-powered", "end-to-end", "seamless" with no named risk</li><li>A feature grid before the problem</li><li>No mention of where data goes</li><li>No framework or standard named</li><li>"Book a demo" as the only next step</li></ul></div>
+   <div class="good"><small>Reads as safe</small><ul><li>The incident they fear, in one sentence</li><li>Who it is for, and who it is not for</li><li>A data-flow line and a trust page</li><li>The frameworks it maps to</li><li>A low-risk first step: an assessment, a pilot, a briefing</li></ul></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>A first 90 days of go-to-market</h2>
+  <p class="sub">For a seed-stage team where the founder is still the whole sales function.</p>
+  <div class="plan">
+   <div><small>WEEKS 1–2</small><b>Pick one buyer and one trigger</b><p>One title, one company profile, one event that makes them look now: a new AI policy, an audit finding, a board question.</p></div>
+   <div><small>WEEKS 3–4</small><b>Write the message house</b><p>The risk, the promise, three proof points, and the answers to the six questions above. Sales and the website use the same words.</p></div>
+   <div><small>WEEKS 5–8</small><b>Run a design-partner programme</b><p>Three to five early customers in exchange for feedback and a story you can tell. This is how you earn the logos you don't have.</p></div>
+   <div><small>WEEKS 6–10</small><b>Build trust before procurement asks</b><p>A trust page, the security pack and a framework mapping. It shortens the last mile more than any campaign.</p></div>
+   <div><small>WEEKS 8–12</small><b>Small rooms, not big booths</b><p>Roundtables and short webinars for security and risk leaders, with two research questions in every session. You get pipeline and market research at once.</p></div>
+  </div>
+ </section>
+
+ <div class="end">
+  <span class="mono">About the author</span>
+  <h2>I've sat on both sides of this table.</h2>
+  <p>I assessed security as a consultant at Deloitte and EY, helped explain a new category to enterprises at Whatfix, and now work on enterprise bids through procurement at Applexus. If you're taking a security or AI product to careful buyers, in a full-time role or on a project, I'd like to compare notes.</p>
+  <div class="btns"><a class="btn p" href="index.html#contact">Get in touch →</a><a class="btn" href="index.html#research">See my AI governance research</a><a class="btn" href="agents.html">Agent Lab</a></div>
+ </div>
+</main>
+<footer><div class="wrap">© 2026 Divya Jyoti Mandal · <a href="index.html">Back to portfolio</a></div></footer>
+</body>
+</html>
