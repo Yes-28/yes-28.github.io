@@ -222,6 +222,28 @@ footer a{text-decoration:none}
 .rs .go{position:absolute;top:20px;right:22px;font-size:20px;color:var(--mute);transition:transform .4s var(--ease),color .3s}
 .rs .t:hover .go{transform:translate(3px,-3px);color:var(--ink)}
 .rs .t:last-child{grid-column:1/-1;min-height:120px}
+.pub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.pub a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--panel);transition:transform .4s var(--ease),border-color .3s,background .3s;position:relative}
+.pub a:hover{transform:translateY(-4px);border-color:var(--line2);background:var(--panel2)}
+.pub a b{font-weight:500;font-size:16.5px;letter-spacing:-.01em;line-height:1.3;padding-right:20px}
+.pub a span.go{position:absolute;top:16px;right:18px;color:var(--mute)}
+.pub a small{color:var(--mute);font-size:13.5px;line-height:1.45}
+.pubh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:56px}
+.pubh h3{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.03em}
+.pubh p{margin:0;color:var(--mute);font-size:14px;max-width:52ch}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.offer{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:14px;min-height:340px}
+.offer .n{font:500 11.5px var(--mono);color:var(--b);letter-spacing:.05em}
+.offer h3{margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:500;letter-spacing:-.025em;line-height:1.15}
+.offer p{margin:0;color:#c3c4cd;font-size:14.5px}
+.offer ul{margin:0;padding-left:18px;color:var(--mute);font-size:13.5px;line-height:1.55}
+.offer .out{margin-top:auto;font:500 12px var(--mono);color:var(--live);letter-spacing:.03em}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.model{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:linear-gradient(160deg,#14162a,#101116 70%)}
+.model b{display:block;font-weight:500;font-size:17px}.model small{display:block;font:500 11.5px var(--mono);color:var(--b);margin:4px 0 8px;letter-spacing:.04em;text-transform:uppercase}.model p{margin:0;color:var(--mute);font-size:14px}
+.fitrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:1000px){.offers{grid-template-columns:1fr 1fr}.pub{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.offers,.pub,.models{grid-template-columns:1fr}.offer{min-height:0}}
 @media(max-width:900px){.rs{grid-template-columns:1fr 1fr}.rs .big{grid-column:span 2;grid-row:auto}}
 @media(max-width:560px){.rs{grid-template-columns:1fr}.rs .big{grid-column:auto}}
 .trk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -248,7 +270,7 @@ footer a{text-decoration:none}
 <header>
  <nav class="navp" aria-label="Main">
   <a class="me" href="#top">DJ Mandal</a>
-  <a class="l" href="#work">Work</a><a class="l" href="#ai">AI</a><a class="l" href="#research">Research</a><a class="l" href="#tracking">Tracking</a><a class="l" href="#views">Views</a><a class="l" href="#path">Path</a>
+  <a class="l" href="#work">Work</a><a class="l" href="#ai">AI</a><a class="l" href="#research">Research</a><a class="l" href="#tracking">Tracking</a><a class="l" href="#views">Views</a><a class="l" href="#path">Path</a><a class="l" href="#hire">Hire me</a>
   <a class="cta mag" href="#contact" data-cur="Talk">Let's talk</a>
  </nav>
 </header>
@@ -305,6 +327,15 @@ footer a{text-decoration:none}
  <div class="wrap">
   <div class="sh rv"><h2 id="wh">Selected <em class="s">work</em></h2><p>Four pieces of work, strongest first. Open one for the situation, my role, what I did and what changed.</p></div>
   <div class="cases" id="cases"></div>
+  <div class="pubh rv"><h3>In public</h3><p>Public pages from programmes in my remit: launches, a rebrand, an acquisition and UK field marketing. The pages belong to the companies; pipeline numbers and client names stay private.</p></div>
+  <div class="pub">
+   <a class="rv" href="https://www.sap.com/cz/products/erp/partners/applexus-technologies-inc-celerite.html" target="_blank" rel="noopener" data-cur="Open"><span class="go">↗</span><span class="mono">Product marketing · SAP Store</span><b>CeleRITE listing on the SAP Store</b><small>Positioning for an AI-powered S/4HANA migration product, sold through SAP's own marketplace.</small></a>
+   <a class="rv" style="--d:.05s" href="https://sapinsider.org/map/applexus-announces-celerite-platform-for-sap-s-4hana-transformations-now-available-on-sap-store/" target="_blank" rel="noopener" data-cur="Open"><span class="go">↗</span><span class="mono">Launch · SAPinsider</span><b>CeleRITE marketplace launch coverage</b><small>The launch story as the SAP community's trade media carried it.</small></a>
+   <a class="rv" style="--d:.1s" href="https://www.prnewswire.com/news-releases/applexus-technologies-announces-acquisition-of-lavendel-consulting-302659396.html" target="_blank" rel="noopener" data-cur="Open"><span class="go">↗</span><span class="mono">M&amp;A go-to-market · PR Newswire</span><b>Lavendel acquisition announcement</b><small>The public start of a brand, website and cross-sell integration I led.</small></a>
+   <a class="rv" href="https://www.bolsamania.com/nota-de-prensa_print/mercados/absoft-completes-brand-integration-and-officially-becomes-applexus-limited--22321406.html" target="_blank" rel="noopener" data-cur="Open"><span class="go">↗</span><span class="mono">UK rebrand · press release</span><b>Absoft becomes Applexus Limited</b><small>Completing the UK brand integration two years after the acquisition.</small></a>
+   <a class="rv" style="--d:.05s" href="https://www.sap.com/uk/events/2026-02-19-uk-north-sea-energy-forum.html" target="_blank" rel="noopener" data-cur="Open"><span class="go">↗</span><span class="mono">Field event · Aberdeen</span><b>North Sea Energy Forum, with SAP</b><small>An in-person forum for North Sea energy leaders, run with SAP and partners.</small></a>
+   <a class="rv" style="--d:.1s" href="https://www.sapusers.org/event-calendar/sap-application-managed-service-the-evolution-to-ai.html" target="_blank" rel="noopener" data-cur="Open"><span class="go">↗</span><span class="mono">Webinar · UK &amp; Ireland SAP User Group</span><b>SAP managed services: the evolution to AI</b><small>A user-group webinar putting our managed services offer in front of SAP customers.</small></a>
+  </div>
  </div>
 </section>
 
@@ -380,13 +411,31 @@ footer a{text-decoration:none}
  </div>
 </section>
 
+<section id="hire" aria-labelledby="hh">
+ <div class="wrap">
+  <div class="sh rv"><h2 id="hh">Work <em class="s grad">with me</em></h2><p>Independent product marketing and demand generation for B2B SaaS, AI and cybersecurity teams. I join for a sprint or a few days a month, and leave behind a system your team keeps running.</p></div>
+  <div class="offers">
+   <div class="offer rv"><span class="n">01 · POSITIONING</span><h3>Positioning and messaging sprint</h3><p>For teams whose buyers can't say what makes them different.</p><ul><li>ICP and buying committee map</li><li>Message house and proof points</li><li>Competitive one-pagers</li><li>First-meeting deck narrative</li></ul><span class="out">→ Sales and marketing tell one story</span></div>
+   <div class="offer rv" style="--d:.05s"><span class="n">02 · PIPELINE</span><h3>Webinar and event pipeline engine</h3><p>For teams running events that fill rooms but not the pipeline.</p><ul><li>Programme and topic calendar</li><li>Promotion and reminder flows</li><li>Run of show with research polls</li><li>Tiered follow-up into sales</li></ul><span class="out">→ Every session ends in meetings</span></div>
+   <div class="offer rv" style="--d:.1s"><span class="n">03 · LAUNCH</span><h3>Launch and go-to-market plan</h3><p>For a new product, market or partner motion that has to land in one quarter.</p><ul><li>Launch tiering and timeline</li><li>Channel and partner plan</li><li>Sales enablement kit</li><li>Launch scorecard</li></ul><span class="out">→ A launch sales can sell from</span></div>
+   <div class="offer rv" style="--d:.15s"><span class="n">04 · AI OPS</span><h3>AI marketing agents, set up</h3><p>For lean teams that need output without new headcount.</p><ul><li>Workflow audit</li><li>Agents for bids, content, events, reporting</li><li>Human sign-off built in</li><li>Team handover</li></ul><span class="out">→ <a href="agents.html" style="color:inherit">See the Agent Lab</a></span></div>
+  </div>
+  <div class="models">
+   <div class="model rv"><small>2–4 weeks · fixed scope</small><b>Sprint</b><p>One clear deliverable, agreed up front, handed over in working order.</p></div>
+   <div class="model rv" style="--d:.05s"><small>8–20 hours a week · monthly</small><b>Fractional</b><p>A part-time product marketing and demand gen lead inside your team.</p></div>
+   <div class="model rv" style="--d:.1s"><small>A few calls a month</small><b>Advisory</b><p>A sounding board for your marketing lead on positioning, events and AI.</p></div>
+  </div>
+  <div class="chips fitrow rv"><span>Works UK hours in full</span><span>US East Coast mornings</span><span>India and APAC</span><span>Cybersecurity domain background</span><span>Remote first, travel for key events</span></div>
+ </div>
+</section>
+
 <section id="contact" aria-labelledby="ch">
  <div class="wrap">
   <div class="big-cta rv">
    <span class="status"><i></i>Replies within a day</span>
    <h2 id="ch" style="margin-top:22px">Let's build your <em class="s">pipeline.</em></h2>
    <div class="g">
-    <p>Open to GTM leadership and product marketing roles at B2B SaaS, AI and cybersecurity companies, in India or remote for global teams. Happy to compare notes on AI agents in marketing, SAP go-to-market or turning events into pipeline.</p>
+    <p>Open to consulting projects and to GTM leadership and product marketing roles at B2B SaaS, AI and cybersecurity companies, in India or remote for global teams. Happy to compare notes on AI agents in marketing, SAP go-to-market or turning events into pipeline.</p>
     <div class="ways">
      <button class="way" id="copyEmail" type="button" data-cur="Copy"><div><small>Email</small><b id="em">divmandal557@gmail.com</b></div><span id="cpi">⧉</span></button>
      <a class="way" href="https://www.linkedin.com/in/divya-jyoti-mandal" target="_blank" rel="noopener" data-cur="Open"><div><small>LinkedIn</small><b>in/divya-jyoti-mandal</b></div><span>↗</span></a>
